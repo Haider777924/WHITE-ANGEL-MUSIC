@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="pt">
 <head>
 <meta charset="utf-8">
@@ -126,7 +126,7 @@ function updateMP(){const s=songs.find(x=>x.id===nowId);$("mt").textContent=s?s.
 /* ações */
 async function up(bucket,f){const p=Date.now()+"-"+f.name.replace(/[^a-zA-Z0-9._-]/g,"_"),r=await sb.storage.from(bucket).upload(p,f,{contentType:f.type});if(r.error){toast(r.error.message);return null}return p}
 async function sendPay(){const ref=$("ref").value.trim();if(!ref)return toast("Escreve a referência da transferência.");const r=await sb.from("payments").insert({user_id:user.id,email:user.email,ref});if(r.error)return toast(r.error.message);toast("Enviado! A equipa vai confirmar.");loadUser()}
-async function beArtist(){const n=$("bn").value.trim();if(n.length<2)return toast("Escreve o teu nome artístico.");const r=await sb.from("artists").insert({name:n,email:user.email});if(r.error)return toast(r.error.message.includes("duplicate")?"Já tens um perfil de artista.":r.error.message);toast("Já és artista! 🎤");loadUser()}
+async function beArtist(){const n=$("bn").value.trim();if(n.length<2)return toast("Escreve o teu nome artístico.");const r=await sb.rpc("become_artist",{p_name:n});if(r.error)return toast(r.error.message.includes("duplicate")?"Já tens um perfil de artista.":r.error.message);toast("Já és artista! 🎤");loadUser()}
 async function upload(){
   const f=$("af").files[0],t=$("at").value.trim(),aid=$("asel").value;
   if(!f||!t)return toast("Escolhe o ficheiro e escreve o título.");
@@ -225,4 +225,3 @@ render();loadUser();
 </script>
 </body>
 </html>
-
