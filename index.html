@@ -3,309 +3,226 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#050507">
+<meta name="description" content="WHITE ANGEL MUSIC · a música da nossa terra">
 <title>WHITE ANGEL MUSIC</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='28' fill='black' stroke='%23f5b942' stroke-width='4'/%3E%3Ctext x='32' y='41' font-size='24' font-weight='700' text-anchor='middle' fill='white' font-family='sans-serif'%3EWA%3C/text%3E%3C/svg%3E">
 <style>
-:root{--bg:#000;--sf:#111;--bd:#222;--tx:#fff;--mu:#8a8a8a;--gd:#f5a623;--ok:#2fbf5b}
+:root{--bg:#050507;--g:#f5b942;--g2:#ff7a59;--v:#7c5cff;--tx:#f5f5f7;--mu:#8b8b99;--bd:#ffffff17;--gl:#ffffff0b;--ok:#34d399}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;background:var(--bg);color:var(--tx);font:15px system-ui,sans-serif;padding-bottom:150px}
-header{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;max-width:640px;margin:auto}
-.lg small{display:block;letter-spacing:.35em;font-size:10px;color:var(--mu)}
-h1{font-size:17px;letter-spacing:.18em;margin:2px 0 0;font-weight:700}
-h2{margin:12px 0 4px;font-size:26px;letter-spacing:.08em}
+body{margin:0;background:radial-gradient(800px 520px at 90% -8%,#7c5cff38,transparent 60%),radial-gradient(700px 500px at -12% 8%,#f5b94226,transparent 60%),var(--bg) fixed;color:var(--tx);font:15px/1.4 system-ui,-apple-system,sans-serif;padding-bottom:170px}
+header{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:12px 16px;max-width:640px;margin:auto;backdrop-filter:blur(14px);background:#050507aa}
+header small{letter-spacing:.4em;font-size:9px;color:var(--g)}
+h1{font-size:16px;letter-spacing:.2em;margin:1px 0 0}
 main{max-width:640px;margin:auto;padding:0 16px}
-.lb{font-size:11px;letter-spacing:.25em;text-transform:uppercase;color:var(--mu);margin:22px 0 10px}
-.lb2{display:block;font-size:11px;letter-spacing:.2em;text-transform:uppercase;margin-bottom:6px}
-.mu,small{color:var(--mu)}.sm{font-size:12px}
-.card{background:var(--sf);border:1px solid var(--bd);border-radius:14px;padding:14px;margin-bottom:10px}
-.row{display:flex;align-items:center;gap:10px}.row.c{justify-content:center;margin-top:14px}
+.gt{background:linear-gradient(90deg,#fff,var(--g),var(--g2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.gd{color:var(--g)}.mu,small{color:var(--mu)}
+.lb{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--mu);margin:24px 0 10px}
+.lb2{display:block;font-size:11px;letter-spacing:.2em;text-transform:uppercase;margin-bottom:8px;color:var(--g)}
+.card{background:var(--gl);border:1px solid var(--bd);border-radius:18px;padding:14px;margin-bottom:10px;backdrop-filter:blur(10px)}
+.card.c{text-align:center}.row{display:flex;align-items:center;gap:12px}
 .i{flex:1;min-width:0}.i b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.btn{background:#fff;color:#000;border:0;border-radius:999px;padding:10px 18px;font:inherit;font-size:12px;font-weight:700;letter-spacing:.12em;text-decoration:none;display:inline-block}
-.btn.o{background:transparent;color:#fff;border:1px solid #333}
-.btn.g{background:var(--ok);color:#fff}
-#hb{padding:8px 14px}
-input[type=text],input[type=email],input[type=password],input[type=file],select{width:100%;padding:12px;margin:6px 0 10px;border-radius:10px;border:1px solid var(--bd);background:#000;color:#fff;font:inherit}
+.b{background:linear-gradient(135deg,var(--g),var(--g2));color:#140c00;border:0;border-radius:999px;padding:11px 20px;font:inherit;font-size:12px;font-weight:800;letter-spacing:.12em;text-decoration:none;display:inline-block;box-shadow:0 6px 24px #f5b94238}
+.b:active{transform:scale(.97)}.b.o{background:transparent;color:#fff;border:1px solid #ffffff30;box-shadow:none}.b.g{background:var(--ok);color:#042;box-shadow:none}
+input[type=text],input[type=email],input[type=password],input[type=file],select{width:100%;padding:12px;margin:6px 0 10px;border-radius:12px;border:1px solid var(--bd);background:#00000066;color:#fff;font:inherit}
+input:focus,select:focus{outline:0;border-color:var(--g)}
 .ck{display:block;margin:4px 0 14px;color:var(--mu)}
-.av{object-fit:cover;background:#1c1c1c;display:inline-flex;align-items:center;justify-content:center;color:#777;font-weight:700;flex:none}
-.ar{display:flex;gap:16px;overflow-x:auto;padding-bottom:6px}
-.ar div{flex:0 0 78px;text-align:center;font-size:12px}
-.ar span{display:block;margin-top:6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.sr{display:flex;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid #151515}
-.sr.on b{color:var(--ok)}
-.sr .ic{width:34px;height:34px;border-radius:50%;border:1px solid #333;display:flex;align-items:center;justify-content:center;font-size:12px}
-.vp{font-style:normal;color:var(--gd);font-size:11px;letter-spacing:.1em}
-.hero{text-align:center;padding:10px 0}
-.bk{background:none;border:0;color:var(--mu);font:inherit;font-size:12px;letter-spacing:.2em;padding:8px 0}
-.sub{display:flex;gap:8px;margin-bottom:14px}
-.sub button{flex:1;padding:10px 4px;border:1px solid var(--bd);background:var(--sf);color:var(--mu);border-radius:999px;font:inherit;font-size:12px;letter-spacing:.08em}
-.sub button.on{background:#fff;color:#000;font-weight:700}
-#mp{position:fixed;left:8px;right:8px;bottom:calc(62px + env(safe-area-inset-bottom));background:#161616;border:1px solid #2a2a2a;border-radius:14px;overflow:hidden;max-width:624px;margin:auto}
-#mp .row{padding:8px 10px}
-#mp button{background:none;border:0;color:#fff;font-size:20px;padding:6px 10px}
-#pg{height:3px;background:#2a2a2a}#pb{display:block;height:100%;width:0;background:#fff}
-#nv{position:fixed;left:0;right:0;bottom:0;display:flex;background:#000;border-top:1px solid var(--bd);padding-bottom:env(safe-area-inset-bottom)}
+.hero{text-align:center;padding:14px 0 4px}.hero h2{margin:6px 0 2px;font-size:28px}
+.halo{width:84px;height:84px;margin:4px auto 10px;border-radius:50%;display:grid;place-items:center;font-weight:800;letter-spacing:.08em;font-size:22px;background:radial-gradient(circle,#ffffff22,transparent 65%);border:2px solid #ffffff55;box-shadow:0 0 44px #f5b94277,inset 0 0 28px #f5b94244;animation:pu 4s ease-in-out infinite}
+@keyframes pu{50%{box-shadow:0 0 70px #f5b942aa,inset 0 0 36px #7c5cff55}}
+.feat{display:flex;align-items:center;gap:14px;padding:14px;border-radius:22px;border:1px solid #ffffff22;background:linear-gradient(135deg,hsl(var(--h) 70% 30% /.55),#0b0b10);box-shadow:0 14px 40px #0008}
+.feat h3{margin:2px 0}.pb{width:46px;height:46px;border-radius:50%;background:#fff;color:#000;display:grid;place-items:center;box-shadow:0 0 24px #fff5}
+.cv{border-radius:12px;object-fit:cover;display:grid;place-items:center;font-weight:800;color:#fff9;flex:none}
+.av{border-radius:50%;padding:3px;background:conic-gradient(var(--g),var(--v),var(--g2),var(--g));flex:none;display:inline-block}
+.av>*{width:100%;height:100%;border-radius:50%;object-fit:cover;display:grid;place-items:center;border:2px solid #050507;font-weight:800;color:#fff}
+.ar{display:flex;gap:16px;overflow-x:auto;padding:2px 0 8px}.ar div{flex:0 0 80px;text-align:center;font-size:12px}
+.ar span{display:block;margin-top:7px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sr{display:flex;align-items:center;gap:12px;padding:8px;margin:0 -8px;border-radius:14px}.sr:active{background:var(--gl)}
+.sr.on{background:linear-gradient(90deg,#f5b94222,transparent);box-shadow:inset 3px 0 var(--g)}.sr.on b{color:var(--g)}
+.sr .ic{width:36px;height:36px;border-radius:50%;border:1px solid #ffffff30;display:grid;place-items:center;font-size:12px}
+.vp{font-style:normal;color:var(--g);font-size:11px;letter-spacing:.1em}
+.eq{display:flex;gap:3px;align-items:flex-end;height:18px;width:36px;justify-content:center}.eq i{width:4px;background:var(--g);border-radius:2px;animation:eq 0.9s infinite ease-in-out}
+.eq i:nth-child(2){animation-delay:-.3s}.eq i:nth-child(3){animation-delay:-.6s}@keyframes eq{0%,100%{height:4px}50%{height:18px}}
+.bk{background:none;border:0;color:var(--mu);font:inherit;font-size:12px;letter-spacing:.2em;padding:10px 0}
+.chips{display:flex;gap:6px;margin:-2px 0 12px}.chips i{font-style:normal;font-size:10px;letter-spacing:.15em;padding:4px 10px;border-radius:99px;border:1px solid #ffffff30}.chips i.gd{border-color:var(--g)}
+.sub{display:flex;gap:6px;margin-bottom:14px;overflow-x:auto}.sub button{flex:1;white-space:nowrap;padding:10px 12px;border:1px solid var(--bd);background:var(--gl);color:var(--mu);border-radius:999px;font:inherit;font-size:12px;letter-spacing:.08em}
+.sub button.on{background:#fff;color:#000;font-weight:800}
+#mp{position:fixed;left:8px;right:8px;bottom:calc(66px + env(safe-area-inset-bottom));max-width:624px;margin:auto;background:#12121aee;backdrop-filter:blur(20px);border:1px solid #ffffff22;border-radius:18px;overflow:hidden;box-shadow:0 10px 40px #000a;z-index:6}
+#mp .row{padding:8px 10px;gap:10px}#mp button{background:none;border:0;color:#fff;font-size:20px;padding:6px 8px}#pp{width:42px;height:42px;border-radius:50%!important;background:#fff!important;color:#000!important;font-size:15px!important}
+#pg{height:3px;background:#ffffff1f}#pb{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--g),var(--g2))}
+#nv{position:fixed;left:0;right:0;bottom:0;z-index:6;display:flex;background:#050507ee;backdrop-filter:blur(16px);border-top:1px solid var(--bd);padding-bottom:env(safe-area-inset-bottom)}
 #nv button{flex:1;background:none;border:0;color:var(--mu);padding:9px 0 8px;font:inherit;font-size:10px;letter-spacing:.15em;text-transform:uppercase}
-#nv button b{display:block;font-size:20px;margin-bottom:2px;font-weight:400}
-#nv button.on{color:#fff}
-#modal{position:fixed;inset:0;background:#000c;display:none;align-items:center;justify-content:center;padding:20px;z-index:9}
-#modal .card{width:100%;max-width:380px;margin:0}
-#toast{position:fixed;left:16px;right:16px;bottom:160px;background:#fff;color:#000;padding:12px;border-radius:10px;display:none;text-align:center;z-index:10}
+#nv button b{display:block;font-size:20px;margin-bottom:2px;font-weight:400}#nv button.on{color:var(--g);text-shadow:0 0 14px #f5b94299}
+#modal{position:fixed;inset:0;background:#000c;backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:20px;z-index:9}
+#modal .card{width:100%;max-width:380px;margin:0;background:#12121a}
+#toast{position:fixed;left:16px;right:16px;bottom:170px;background:#fff;color:#000;padding:12px;border-radius:12px;display:none;text-align:center;z-index:10;font-weight:600}
 </style>
 </head>
 <body>
-<header><div class="lg"><small>+WA+</small><h1>WHITE ANGEL MUSIC</h1></div><button class="btn o" id="hb"></button></header>
+<header><div><small>+WA+</small><h1 class="gt">WHITE ANGEL MUSIC</h1></div><button class="b o" id="hb"></button></header>
 <main><div id="view"></div></main>
-
 <div id="mp"><div id="pg" onclick="seek(event)"><i id="pb"></i></div>
  <div class="row"><div id="mpi"></div><div class="i"><b id="mt">Escolhe uma música</b><small id="ma"></small></div><button id="pp" onclick="tg()">▶</button><button onclick="nx()">⏭</button></div></div>
-<nav id="nv"></nav>
-<audio id="au"></audio>
-<div id="toast"></div>
-
+<nav id="nv"></nav><audio id="au"></audio><div id="toast"></div>
 <div id="modal"><div class="card">
-  <b class="lb2">Entrar ou criar conta</b>
-  <input type="email" id="em" placeholder="Email" autocomplete="email">
-  <input type="password" id="pw" placeholder="Password (mín. 6 caracteres)" autocomplete="current-password">
-  <div class="row"><button class="btn" onclick="login()">ENTRAR</button><button class="btn o" onclick="signup()">CRIAR CONTA</button><button class="btn o" onclick="closeM()">✕</button></div>
+ <b class="lb2">Entrar ou criar conta</b>
+ <input type="email" id="em" placeholder="Email" autocomplete="email">
+ <input type="password" id="pw" placeholder="Password (mín. 6 caracteres)" autocomplete="current-password">
+ <div class="row"><button class="b" onclick="login()">ENTRAR</button><button class="b o" onclick="signup()">CRIAR CONTA</button><button class="b o" onclick="closeM()">✕</button></div>
 </div></div>
-
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
-var SUPABASE_URL="https://hnfossbdzsvphqunautf.supabase.co";
-var SUPABASE_KEY="sb_publishable_ed-b2ym36wuAqEIHwauRgw_FtTS6A2f";
-var VIP_PRICE=150;
-var PAY_NUMBER="844456331/879834206";
+const SUPABASE_URL="https://hnfossbdzsvphqunautf.supabase.co",SUPABASE_KEY="sb_publishable_ed-b2ym36wuAqEIHwauRgw_FtTS6A2f",VIP_PRICE=150,PAY_NUMBER="844456331/879834206";
+const sb=supabase.createClient(SUPABASE_URL,SUPABASE_KEY),$=id=>document.getElementById(id),au=$("au");
+let user=null,isAdmin=false,vipUntil=null,pending=false,songs=[],artists=[],myIds=[],tab="home",cur=null,pt="m",q="",nowId=null,queue=[];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const toast=t=>{const e=$("toast");e.textContent=t;e.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display="none",3500)};
+const isVip=()=>isAdmin||(vipUntil&&new Date(vipUntil)>new Date());
+const artist=id=>artists.find(a=>a.id===id),artName=id=>artist(id)?.name||"";
+const mine=()=>artists.filter(a=>myIds.includes(a.id));
+const photo=a=>a?.photo_path?sb.storage.from("photos").getPublicUrl(a.photo_path).data.publicUrl:"";
+const hue=n=>(n*67+20)%360;
+const openM=()=>$("modal").style.display="flex",closeM=()=>$("modal").style.display="none";
+const go=t=>{tab=t;cur=null;history.replaceState(null,"",location.pathname);render();scrollTo(0,0)};
+const openArtist=id=>{tab="home";cur=id;location.hash="a"+id;render();scrollTo(0,0)};
+const av=(a,n)=>{const u=photo(a),h=a?hue(a.id):0;return `<div class="av" style="width:${n}px;height:${n}px;font-size:${n/2.4}px">${u?`<img src="${u}">`:`<span style="background:linear-gradient(135deg,hsl(${h} 70% 45%),hsl(${h+50} 80% 20%))">${a?esc(a.name[0].toUpperCase()):"♪"}</span>`}</div>`};
+const cover=(s,n)=>{const u=photo(artist(s.artist_id)),h=hue(s.id),z=`width:${n}px;height:${n}px`;return u?`<img class="cv" style="${z}" src="${u}">`:`<div class="cv" style="${z};background:linear-gradient(135deg,hsl(${h} 75% 50%),hsl(${h+50} 80% 22%));font-size:${n/2.2}px">♪</div>`};
 
-var sb=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-var $=function(id){return document.getElementById(id)};
-var au=$("au");
-var user=null,isAdmin=false,vipUntil=null,pending=false,songs=[],artists=[];
-var tab="home",cur=null,pt="m",q="",nowId=null,queue=[];
-
-function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
-function toast(t){var e=$("toast");e.textContent=t;e.style.display="block";setTimeout(function(){e.style.display="none"},3500)}
-function isVip(){return isAdmin||(vipUntil&&new Date(vipUntil)>new Date())}
-function openM(){$("modal").style.display="flex"}
-function closeM(){$("modal").style.display="none"}
-function mine(){return user?artists.filter(function(a){return a.email&&a.email.toLowerCase()===user.email.toLowerCase()}):[]}
-function canPanel(){return isAdmin||mine().length>0}
-function artist(id){return artists.find(function(a){return a.id===id})}
-function artName(id){var a=artist(id);return a?a.name:""}
-function photo(a){return a&&a.photo_path?sb.storage.from("photos").getPublicUrl(a.photo_path).data.publicUrl:""}
-function av(a,n,r){
-  var s="width:"+n+"px;height:"+n+"px;border-radius:"+(r==null?"50%":r+"px"),u=photo(a);
-  return u?'<img class="av" style="'+s+'" src="'+u+'">':'<div class="av" style="'+s+';font-size:'+Math.round(n/2.4)+'px">'+(a?esc(a.name.charAt(0).toUpperCase()):"♪")+'</div>';
-}
-function go(t){tab=t;cur=null;render();scrollTo(0,0)}
-function openArtist(id){tab="home";cur=id;render();scrollTo(0,0)}
-
-/* ---------- dados ---------- */
 async function loadUser(){
-  var s=await sb.auth.getSession();
-  user=s.data.session?s.data.session.user:null;
-  isAdmin=false;vipUntil=null;pending=false;
+  const s=await sb.auth.getSession();user=s.data.session?.user||null;isAdmin=false;vipUntil=null;pending=false;myIds=[];
   if(user){
-    var a=await sb.from("admins").select("user_id").eq("user_id",user.id).maybeSingle();
-    isAdmin=!!a.data;
-    var v=await sb.from("vip").select("expires_at").eq("user_id",user.id).maybeSingle();
-    vipUntil=v.data?v.data.expires_at:null;
-    var p=await sb.from("payments").select("id").eq("user_id",user.id).eq("status","pending").limit(1);
-    pending=!!(p.data&&p.data.length);
+    const [a,v,p,m]=await Promise.all([sb.from("admins").select("user_id").eq("user_id",user.id).maybeSingle(),sb.from("vip").select("expires_at").eq("user_id",user.id).maybeSingle(),sb.from("payments").select("id").eq("user_id",user.id).eq("status","pending").limit(1),sb.rpc("my_artist_ids")]);
+    isAdmin=!!a.data;vipUntil=v.data?.expires_at||null;pending=!!p.data?.length;myIds=(m.data||[]).map(x=>typeof x==="object"?Object.values(x)[0]:x);
   }
-  await loadSongs();
-  if(tab==="panel"&&!canPanel())tab="home";
-  render();
+  await loadData();render();
 }
-async function loadSongs(){
-  var r=await sb.from("songs").select("*").order("created_at",{ascending:false});
-  songs=r.data||[];
-  var a=await sb.from("artists").select("*").order("name");
-  artists=a.data||[];
+async function loadData(){
+  const [s,a]=await Promise.all([sb.from("songs").select("*").order("created_at",{ascending:false}),sb.from("artists").select("id,name,bio,photo_path,contact,created_at").order("name")]);
+  songs=s.data||[];artists=a.data||[];
+  const m=location.hash.match(/^#a(\d+)$/);if(m&&!cur&&artist(+m[1])){cur=+m[1];tab="home"}
 }
-sb.auth.onAuthStateChange(function(){setTimeout(loadUser,0)});
-
-async function login(){
-  var r=await sb.auth.signInWithPassword({email:$("em").value.trim(),password:$("pw").value});
-  if(r.error)return toast(r.error.message);
-  closeM();toast("Bem-vindo!");
-}
-async function signup(){
-  var r=await sb.auth.signUp({email:$("em").value.trim(),password:$("pw").value});
-  if(r.error)return toast(r.error.message);
-  closeM();toast(r.data.session?"Conta criada!":"Conta criada. Confirma o teu email.");
-}
+sb.auth.onAuthStateChange(()=>setTimeout(loadUser,0));
+async function login(){const r=await sb.auth.signInWithPassword({email:$("em").value.trim(),password:$("pw").value});if(r.error)return toast(r.error.message);closeM();toast("Bem-vindo!")}
+async function signup(){const r=await sb.auth.signUp({email:$("em").value.trim(),password:$("pw").value});if(r.error)return toast(r.error.message);closeM();toast(r.data.session?"Conta criada!":"Conta criada. Confirma o teu email.")}
 async function logout(){await sb.auth.signOut();tab="home";cur=null}
 
-/* ---------- player ---------- */
+/* player */
 async function play(id){
-  var s=songs.find(function(x){return x.id===id});if(!s)return;
-  var r=await sb.storage.from("songs").createSignedUrl(s.audio_path,3600);
+  const s=songs.find(x=>x.id===id);if(!s)return;
+  const r=await sb.storage.from("songs").createSignedUrl(s.audio_path,3600);
   if(r.error)return toast("Esta música é só para VIP.");
-  queue=songs.filter(function(x){return (!cur||x.artist_id===cur)&&(!x.is_vip||isVip())}).map(function(x){return x.id});
-  nowId=id;au.src=r.data.signedUrl;au.play();
-  updateMP();if(tab!=="panel")view();
+  queue=songs.filter(x=>(!cur||x.artist_id===cur)&&(!x.is_vip||isVip())).map(x=>x.id);
+  nowId=id;au.src=r.data.signedUrl;au.play();updateMP();if(tab!=="acc")view();
 }
-function playFirst(){var s=songs.filter(function(x){return x.artist_id===cur&&(!x.is_vip||isVip())})[0];if(s)play(s.id)}
-function tg(){if(!au.src)return;au.paused?au.play():au.pause()}
-function nx(){if(!queue.length)return;var i=queue.indexOf(nowId);play(queue[(i+1)%queue.length])}
-function seek(e){if(au.duration){var r=e.currentTarget.getBoundingClientRect();au.currentTime=au.duration*(e.clientX-r.left)/r.width}}
-au.ontimeupdate=function(){$("pb").style.width=(au.duration?au.currentTime/au.duration*100:0)+"%"};
+const playFirst=()=>{const s=songs.find(x=>x.artist_id===cur&&(!x.is_vip||isVip()));s&&play(s.id)};
+const tg=()=>{if(au.src)au.paused?au.play():au.pause()};
+const nx=()=>{if(queue.length)play(queue[(queue.indexOf(nowId)+1)%queue.length])};
+const seek=e=>{if(au.duration){const r=e.currentTarget.getBoundingClientRect();au.currentTime=au.duration*(e.clientX-r.left)/r.width}};
+au.ontimeupdate=()=>$("pb").style.width=(au.duration?au.currentTime/au.duration*100:0)+"%";
 au.onended=nx;
-au.onplay=au.onpause=function(){$("pp").textContent=au.paused?"▶":"❚❚";if(tab!=="panel")view()};
-function updateMP(){
-  var s=songs.find(function(x){return x.id===nowId});
-  $("mt").textContent=s?s.title:"Escolhe uma música";
-  $("ma").textContent=s?(artName(s.artist_id)||"WHITE ANGEL"):"";
-  $("mpi").innerHTML=s?av(artist(s.artist_id),42,8):"";
-}
+au.onplay=au.onpause=()=>{$("pp").textContent=au.paused?"▶":"❚❚";if(tab!=="acc")view()};
+function updateMP(){const s=songs.find(x=>x.id===nowId);$("mt").textContent=s?s.title:"Escolhe uma música";$("ma").textContent=s?(artName(s.artist_id)||"WHITE ANGEL"):"";$("mpi").innerHTML=s?cover(s,44):""}
 
-/* ---------- ações ---------- */
-async function sendPay(){
-  var ref=$("ref").value.trim();
-  if(!ref)return toast("Escreve a referência da transferência.");
-  var r=await sb.from("payments").insert({user_id:user.id,email:user.email,ref:ref});
-  if(r.error)return toast(r.error.message);
-  toast("Enviado! A equipa vai confirmar.");loadUser();
-}
-async function up(bucket,f){
-  var p=Date.now()+"-"+f.name.replace(/[^a-zA-Z0-9._-]/g,"_");
-  var r=await sb.storage.from(bucket).upload(p,f,{contentType:f.type});
-  if(r.error){toast(r.error.message);return null}
-  return p;
-}
+/* ações */
+async function up(bucket,f){const p=Date.now()+"-"+f.name.replace(/[^a-zA-Z0-9._-]/g,"_"),r=await sb.storage.from(bucket).upload(p,f,{contentType:f.type});if(r.error){toast(r.error.message);return null}return p}
+async function sendPay(){const ref=$("ref").value.trim();if(!ref)return toast("Escreve a referência da transferência.");const r=await sb.from("payments").insert({user_id:user.id,email:user.email,ref});if(r.error)return toast(r.error.message);toast("Enviado! A equipa vai confirmar.");loadUser()}
+async function beArtist(){const n=$("bn").value.trim();if(n.length<2)return toast("Escreve o teu nome artístico.");const r=await sb.from("artists").insert({name:n,email:user.email});if(r.error)return toast(r.error.message.includes("duplicate")?"Já tens um perfil de artista.":r.error.message);toast("Já és artista! 🎤");loadUser()}
 async function upload(){
-  var f=$("af").files[0],t=$("at").value.trim();
+  const f=$("af").files[0],t=$("at").value.trim(),aid=$("asel").value;
   if(!f||!t)return toast("Escolhe o ficheiro e escreve o título.");
-  var aid=$("asel").value;
   if(!isAdmin&&!aid)return toast("Escolhe o artista.");
   $("ub").disabled=true;toast("A enviar... não feches a página.");
-  var p=await up("songs",f);
-  if(!p){$("ub").disabled=false;return}
-  var r=await sb.from("songs").insert({title:t,audio_path:p,is_vip:$("isv").checked,artist_id:aid?Number(aid):null});
+  const p=await up("songs",f);if(!p){$("ub").disabled=false;return}
+  const r=await sb.from("songs").insert({title:t,audio_path:p,is_vip:$("isv").checked,artist_id:aid?Number(aid):null});
   if(r.error){$("ub").disabled=false;return toast(r.error.message)}
   toast("Música publicada!");loadUser();
 }
 async function addArtist(){
-  var n=$("an").value.trim(),f=$("ap").files[0],p=null;
+  const n=$("an").value.trim(),f=$("ap").files[0];let p=null;
   if(!n)return toast("Escreve o nome do artista.");
   if(f){p=await up("photos",f);if(!p)return}
-  var r=await sb.from("artists").insert({name:n,email:$("ae").value.trim()||null,bio:$("ab").value.trim()||null,photo_path:p});
-  if(r.error)return toast(r.error.message);
-  toast("Artista adicionado!");loadUser();
+  const r=await sb.from("artists").insert({name:n,email:$("ae").value.trim()||null,bio:$("ab").value.trim()||null,photo_path:p});
+  if(r.error)return toast(r.error.message);toast("Artista adicionado!");loadUser();
 }
 async function saveProfile(){
-  var a=mine()[0],f=$("pf").files[0],d={name:$("pn").value.trim()||a.name,bio:$("pbio").value.trim()||null};
-  if(f){var p=await up("photos",f);if(!p)return;d.photo_path=p}
-  var r=await sb.from("artists").update(d).eq("id",a.id);
-  if(r.error)return toast(r.error.message);
-  toast("Perfil guardado!");loadUser();
+  const a=mine()[0],f=$("pf").files[0],d={name:$("pn").value.trim()||a.name,bio:$("pbio").value.trim()||null,contact:$("pc").value.trim()||null};
+  if(f){const p=await up("photos",f);if(!p)return;d.photo_path=p}
+  const r=await sb.from("artists").update(d).eq("id",a.id);if(r.error)return toast(r.error.message);toast("Perfil guardado!");loadUser();
 }
-async function delSong(id){
-  if(!confirm("Apagar esta música?"))return;
-  var r=await sb.from("songs").delete().eq("id",id);
-  if(r.error)return toast(r.error.message);
-  toast("Apagada.");loadUser();
-}
-async function delArtist(id){
-  if(!confirm("Apagar este artista? As músicas dele ficam sem artista."))return;
-  var r=await sb.from("artists").delete().eq("id",id);
-  if(r.error)return toast(r.error.message);
-  toast("Artista apagado.");loadUser();
-}
-async function release(id){
-  var r=await sb.from("songs").update({is_vip:false}).eq("id",id);
-  if(r.error)return toast(r.error.message);
-  toast("Lançada para todos!");loadUser();
-}
-async function approve(id){
-  var r=await sb.rpc("approve_vip",{p_payment:id});
-  if(r.error)return toast(r.error.message);
-  toast("VIP ativado por 30 dias.");view();
-}
+async function act(fn,msg,ok){if(msg&&!confirm(msg))return;const r=await fn;if(r.error)return toast(r.error.message);toast(ok);loadUser()}
+const delSong=id=>act(sb.from("songs").delete().eq("id",id),"Apagar esta música?","Apagada.");
+const delArtist=id=>act(sb.from("artists").delete().eq("id",id),"Apagar este artista? As músicas dele ficam sem artista.","Artista apagado.");
+const release=id=>act(sb.from("songs").update({is_vip:false}).eq("id",id),null,"Lançada para todos!");
+const approve=id=>act(sb.rpc("approve_vip",{p_payment:id}),null,"VIP ativado por 30 dias.");
+const share=()=>{const u=location.href;navigator.share?navigator.share({title:"WHITE ANGEL MUSIC",url:u}):navigator.clipboard?.writeText(u).then(()=>toast("Link copiado!"))};
 
-/* ---------- vistas ---------- */
-function row(s){
-  var a=artist(s.artist_id),lock=s.is_vip&&!isVip(),on=nowId===s.id;
-  return '<div class="sr'+(on?" on":"")+'" onclick="'+(lock?"go('vip')":"play("+s.id+")")+'">'+av(a,48,8)+
-    '<div class="i"><b>'+esc(s.title)+'</b><small>'+esc(a?a.name:"WHITE ANGEL")+(s.is_vip?' · <i class="vp">VIP</i>':"")+'</small></div>'+
-    '<span class="ic">'+(lock?"🔒":on&&!au.paused?"❚❚":"▶")+'</span></div>';
-}
-function artRow(l){
-  return '<div class="ar">'+l.map(function(a){return '<div onclick="openArtist('+a.id+')">'+av(a,72)+'<span>'+esc(a.name)+'</span></div>'}).join("")+'</div>';
-}
+/* vistas */
+const row=s=>{const a=artist(s.artist_id),lock=s.is_vip&&!isVip(),on=nowId===s.id,pl=on&&!au.paused;
+  return `<div class="sr${on?" on":""}" onclick="${lock?"go('vip')":`play(${s.id})`}">${cover(s,52)}<div class="i"><b>${esc(s.title)}</b><small>${esc(a?.name||"WHITE ANGEL")}${s.is_vip?' · <em class="vp">★ VIP</em>':""}</small></div>${pl?'<span class="eq"><i></i><i></i><i></i></span>':`<span class="ic">${lock?"🔒":"▶"}</span>`}</div>`};
+const artRow=l=>`<div class="ar">${l.map(a=>`<div onclick="openArtist(${a.id})">${av(a,72)}<span>${esc(a.name)}</span></div>`).join("")}</div>`;
 function vHome(){
-  var h=new Date().getHours(),f=songs.filter(function(s){return !s.is_vip});
-  return '<h2 style="font-size:22px;letter-spacing:.04em">'+(h<12?"Bom dia":h<19?"Boa tarde":"Boa noite")+'</h2>'+
-    '<p class="lb">Artistas</p>'+(artists.length?artRow(artists):'<p class="mu">Ainda sem artistas.</p>')+
-    '<p class="lb">Músicas</p>'+(f.length?f.map(row).join(""):'<p class="mu">Ainda sem músicas.</p>');
+  const h=new Date().getHours(),f=songs.filter(s=>!s.is_vip),n=f[0];
+  return `<div class="hero"><div class="halo">WA</div><h2 class="gt">${h<12?"Bom dia":h<19?"Boa tarde":"Boa noite"}</h2><p class="mu" style="margin:0">A música da nossa terra, num só lugar.</p></div>`+
+  (n?`<p class="lb">Em destaque</p><div class="feat" style="--h:${hue(n.id)}" onclick="play(${n.id})">${cover(n,96)}<div class="i"><small class="gd">★ NOVO</small><h3>${esc(n.title)}</h3><small>${esc(artName(n.artist_id)||"WHITE ANGEL")}</small></div><span class="pb">▶</span></div>`:"")+
+  `<p class="lb">Artistas</p>${artists.length?artRow(artists):'<p class="mu">Ainda sem artistas. Vai a Conta → Tornar-me artista.</p>'}<p class="lb">Músicas</p>${f.length?f.map(row).join(""):'<p class="mu">Ainda sem músicas.</p>'}`;
 }
 function vArtist(){
-  var a=artist(cur)||{name:""},l=songs.filter(function(s){return s.artist_id===cur});
-  return '<button class="bk" onclick="cur=null;render()">‹ VOLTAR</button><div class="hero">'+av(a,140)+'<h2>'+esc(a.name)+'</h2>'+
-    (a.bio?'<p class="mu">'+esc(a.bio)+'</p>':"")+'<small>'+l.length+' música(s)</small>'+
-    '<div class="row c"><button class="btn" onclick="playFirst()">▶ OUVIR</button>'+(a.email?'<a class="btn o" href="mailto:'+esc(a.email)+'">✉ CONTACTO</a>':"")+'</div></div>'+
-    '<p class="lb">Músicas</p>'+(l.map(row).join("")||'<p class="mu">Ainda sem músicas.</p>');
+  const a=artist(cur);if(!a){cur=null;return vHome()}
+  const l=songs.filter(s=>s.artist_id===cur);
+  return `<button class="bk" onclick="go('home')">‹ VOLTAR</button><div class="hero">${av(a,148)}<h2 class="gt">${esc(a.name)}</h2>${a.bio?`<p class="mu">${esc(a.bio)}</p>`:""}<small>${l.length} música(s)</small><div class="row" style="justify-content:center;margin-top:14px;flex-wrap:wrap"><button class="b" onclick="playFirst()">▶ OUVIR</button>${a.contact?`<a class="b o" href="mailto:${esc(a.contact)}">✉ CONTACTO</a>`:""}<button class="b o" onclick="share()">PARTILHAR</button></div></div><p class="lb">Músicas</p>${l.map(row).join("")||'<p class="mu">Ainda sem músicas.</p>'}`;
 }
 function sres(){
-  var k=q.trim().toLowerCase(),A=artists.filter(function(a){return a.name.toLowerCase().indexOf(k)>-1}),
-  S=songs.filter(function(s){return s.title.toLowerCase().indexOf(k)>-1||artName(s.artist_id).toLowerCase().indexOf(k)>-1});
-  $("res").innerHTML=(A.length?'<p class="lb">Artistas</p>'+artRow(A):"")+'<p class="lb">Músicas</p>'+(S.map(row).join("")||'<p class="mu">Nada encontrado.</p>');
+  const k=q.trim().toLowerCase(),A=artists.filter(a=>a.name.toLowerCase().includes(k)),S=songs.filter(s=>s.title.toLowerCase().includes(k)||artName(s.artist_id).toLowerCase().includes(k));
+  $("res").innerHTML=(A.length?`<p class="lb">Artistas</p>${artRow(A)}`:"")+`<p class="lb">Músicas</p>${S.map(row).join("")||'<p class="mu">Nada encontrado.</p>'}`;
 }
 function vVip(){
-  var h="";
-  if(!user)h='<div class="card"><b class="lb2">⭐ Área VIP</b><p class="mu">Entra na tua conta para ouvir as músicas novas antes de todos.</p><button class="btn" onclick="openM()">ENTRAR / CRIAR CONTA</button></div>';
-  else if(isVip())h='<div class="card" style="color:var(--ok)"><b>✅ És VIP'+(isAdmin?"":" até "+new Date(vipUntil).toLocaleDateString("pt-PT"))+'</b></div>';
-  else if(pending)h='<div class="card"><b>⏳ Pagamento em análise</b><p class="mu">Assim que for confirmado, ficas VIP.</p></div>';
-  else h='<div class="card"><b class="lb2">⭐ Torna-te VIP · '+VIP_PRICE+' MT/mês</b><p class="mu">1. Envia '+VIP_PRICE+' MT por M-Pesa ou e-Mola para <b style="color:#fff">'+esc(PAY_NUMBER)+'</b>.<br>2. Escreve abaixo a referência da transferência.</p><input type="text" id="ref" placeholder="Referência / número da transação"><button class="btn" onclick="sendPay()">ENVIAR PAGAMENTO</button></div>';
-  var v=songs.filter(function(s){return s.is_vip});
-  return h+'<p class="lb">Em breve</p>'+(v.map(row).join("")||'<p class="mu">Sem lançamentos em breve.</p>');
+  let h="";
+  if(!user)h=`<div class="card c"><div class="halo">★</div><b class="lb2">Área VIP</b><p class="mu">Entra na tua conta para ouvir as músicas novas antes de todos.</p><button class="b" onclick="openM()">ENTRAR / CRIAR CONTA</button></div>`;
+  else if(isVip())h=`<div class="card c"><div class="halo gd">★</div><b style="color:var(--ok)">✅ És VIP${isAdmin?"":" até "+new Date(vipUntil).toLocaleDateString("pt-PT")}</b></div>`;
+  else if(pending)h=`<div class="card c"><b>⏳ Pagamento em análise</b><p class="mu">Assim que for confirmado, ficas VIP.</p></div>`;
+  else h=`<div class="card"><b class="lb2">★ Torna-te VIP · ${VIP_PRICE} MT/mês</b><p class="mu">1. Envia ${VIP_PRICE} MT por M-Pesa ou e-Mola para <b style="color:#fff">${esc(PAY_NUMBER)}</b>.<br>2. Escreve abaixo a referência da transferência.</p><input type="text" id="ref" placeholder="Referência / número da transação"><button class="b" onclick="sendPay()">ENVIAR PAGAMENTO</button></div>`;
+  const v=songs.filter(s=>s.is_vip);
+  return h+`<p class="lb">Em breve</p>${v.map(row).join("")||'<p class="mu">Sem lançamentos em breve.</p>'}`;
 }
-async function vPanel(){
-  var ad=isAdmin,mn=mine(),v=$("view");
-  var t=ad?[["m","Músicas"],["a","Artistas"],["p","Pagamentos"]]:[["m","Músicas"],["f","Perfil"]];
-  if(!t.some(function(x){return x[0]===pt}))pt="m";
-  var h='<p class="lb">'+(ad?"Painel administrador":"Painel do artista")+'</p><div class="card"><small>'+esc(user.email)+' · '+(ad?"ADMIN":"ARTISTA · "+esc(mn.map(function(a){return a.name}).join(", ")))+'</small></div>'+
-    '<div class="sub">'+t.map(function(x){return '<button class="'+(pt===x[0]?"on":"")+'" onclick="pt=\''+x[0]+'\';view()">'+x[1]+'</button>'}).join("")+'</div>';
+async function vAcc(){
+  const v=$("view");
+  if(!user){v.innerHTML=`<div class="card c"><div class="halo">WA</div><h3 style="margin:4px 0">Entra na tua conta</h3><p class="mu">Ouve música VIP ou publica a tua como artista.</p><button class="b" onclick="openM()">ENTRAR / CRIAR CONTA</button></div>`;return}
+  const mn=mine(),ad=isAdmin;
+  let h=`<div class="card row">${av(mn[0],58)}<div class="i"><b>${esc(mn[0]?.name||user.email)}</b><small>${esc(user.email)}</small></div></div><div class="chips">${ad?"<i>ADMIN</i>":""}${mn.length?"<i>ARTISTA</i>":""}${isVip()?'<i class="gd">★ VIP</i>':""}</div>`;
+  if(!mn.length&&!ad){v.innerHTML=h+`<div class="card"><b class="lb2">🎤 Tornar-me artista</b><p class="mu">Qualquer pessoa pode publicar a sua música aqui. Escolhe o teu nome artístico e começa.</p><input type="text" id="bn" placeholder="Nome artístico"><button class="b" onclick="beArtist()">CRIAR PERFIL DE ARTISTA</button></div>`;return}
+  const t=[["m","Músicas"]];if(mn.length)t.push(["f","Perfil"]);if(ad)t.push(["a","Artistas"],["p","Pagamentos"]);
+  if(!t.some(x=>x[0]===pt))pt="m";
+  h+=`<div class="sub">${t.map(x=>`<button class="${pt===x[0]?"on":""}" onclick="pt='${x[0]}';vAcc()">${x[1]}</button>`).join("")}</div>`;
   if(pt==="m"){
-    var ids=mn.map(function(a){return a.id}),l=songs.filter(function(s){return ad||ids.indexOf(s.artist_id)>-1});
-    h+='<div class="card"><b class="lb2">Nova música</b><input type="text" id="at" placeholder="Título da música"><select id="asel">'+(ad?'<option value="">Sem artista</option>':"")+
-      (ad?artists:mn).map(function(a){return '<option value="'+a.id+'">'+esc(a.name)+'</option>'}).join("")+'</select>'+
-      '<input type="file" id="af" accept="audio/*"><label class="ck"><input type="checkbox" id="isv" checked> Só VIP (em breve)</label><button class="btn" id="ub" onclick="upload()">PUBLICAR</button></div>'+
-      '<p class="lb">Catálogo ('+l.length+')</p>'+(l.map(function(s){
-        return '<div class="card row"><div class="i"><b>'+esc(s.title)+'</b><small>'+esc(artName(s.artist_id)||"Sem artista")+(s.is_vip?" · VIP":" · Público")+'</small></div>'+
-        (s.is_vip?'<button class="btn o" onclick="release('+s.id+')">LANÇAR</button>':"")+'<button class="btn o" onclick="delSong('+s.id+')">✕</button></div>'}).join("")||'<p class="mu">Nenhuma.</p>');
-  }else if(pt==="a"){
-    h+='<div class="card"><b class="lb2">Novo artista</b><input type="text" id="an" placeholder="Nome artístico"><input type="email" id="ae" placeholder="Email do artista (é o login dele)"><input type="text" id="ab" placeholder="Bio (opcional)"><small>Foto</small><input type="file" id="ap" accept="image/*"><button class="btn" onclick="addArtist()">ADICIONAR ARTISTA</button>'+
-      '<p class="mu sm">O artista cria conta no site com este mesmo email e passa a ver o Painel para publicar as músicas dele.</p></div>'+
-      artists.map(function(a){return '<div class="card row">'+av(a,44)+'<div class="i"><b>'+esc(a.name)+'</b><small>'+esc(a.email||"sem email")+'</small></div><button class="btn o" onclick="delArtist('+a.id+')">✕</button></div>'}).join("");
-  }else if(pt==="p"){
-    var p=await sb.from("payments").select("*").eq("status","pending").order("created_at");
-    h+=(p.data&&p.data.length)?p.data.map(function(x){return '<div class="card row"><div class="i"><b>'+esc(x.email||"")+'</b><small>Ref: '+esc(x.ref)+'</small></div><button class="btn g" onclick="approve('+x.id+')">APROVAR</button></div>'}).join(""):'<p class="mu">Nenhum pagamento por aprovar.</p>';
+    const l=songs.filter(s=>ad||myIds.includes(s.artist_id));
+    h+=`<div class="card"><b class="lb2">Nova música</b><input type="text" id="at" placeholder="Título da música"><select id="asel">${ad?'<option value="">Sem artista</option>':""}${(ad?artists:mn).map(a=>`<option value="${a.id}">${esc(a.name)}</option>`).join("")}</select><input type="file" id="af" accept="audio/*"><label class="ck"><input type="checkbox" id="isv"> ★ Exclusiva VIP (em breve)</label><button class="b" id="ub" onclick="upload()">PUBLICAR</button></div><p class="lb">Catálogo (${l.length})</p>`+
+    (l.map(s=>`<div class="card row">${cover(s,44)}<div class="i"><b>${esc(s.title)}</b><small>${esc(artName(s.artist_id)||"Sem artista")}${s.is_vip?" · VIP":" · Público"}</small></div>${s.is_vip?`<button class="b o" onclick="release(${s.id})">LANÇAR</button>`:""}<button class="b o" onclick="delSong(${s.id})">✕</button></div>`).join("")||'<p class="mu">Nenhuma.</p>');
   }else if(pt==="f"){
-    var a=mn[0];
-    h+='<div class="card" style="text-align:center">'+av(a,96)+'</div><div class="card"><b class="lb2">O meu perfil</b><input type="text" id="pn" value="'+esc(a.name)+'" placeholder="Nome artístico"><input type="text" id="pbio" value="'+esc(a.bio||"")+'" placeholder="Bio"><small>Mudar foto</small><input type="file" id="pf" accept="image/*"><button class="btn" onclick="saveProfile()">GUARDAR</button></div>';
+    const a=mn[0];
+    h+=`<div class="card"><b class="lb2">O meu perfil</b><input type="text" id="pn" value="${esc(a.name)}" placeholder="Nome artístico"><input type="text" id="pbio" value="${esc(a.bio||"")}" placeholder="Bio"><input type="email" id="pc" value="${esc(a.contact||"")}" placeholder="Email de contacto público (opcional)"><small>Mudar foto</small><input type="file" id="pf" accept="image/*"><button class="b" onclick="saveProfile()">GUARDAR</button><p class="mu" style="font-size:12px">O teu email de login nunca é mostrado. Só o de contacto, se o escreveres.</p></div>`;
+  }else if(pt==="a"){
+    h+=`<div class="card"><b class="lb2">Novo artista</b><input type="text" id="an" placeholder="Nome artístico"><input type="email" id="ae" placeholder="Email do artista (é o login dele)"><input type="text" id="ab" placeholder="Bio (opcional)"><small>Foto</small><input type="file" id="ap" accept="image/*"><button class="b" onclick="addArtist()">ADICIONAR ARTISTA</button></div>`+
+    artists.map(a=>`<div class="card row">${av(a,44)}<div class="i"><b>${esc(a.name)}</b><small>${songs.filter(s=>s.artist_id===a.id).length} música(s)</small></div><button class="b o" onclick="delArtist(${a.id})">✕</button></div>`).join("");
+  }else{
+    const p=await sb.from("payments").select("*").eq("status","pending").order("created_at");
+    h+=p.data?.length?p.data.map(x=>`<div class="card row"><div class="i"><b>${esc(x.email||"")}</b><small>Ref: ${esc(x.ref)}</small></div><button class="b g" onclick="approve(${x.id})">APROVAR</button></div>`).join(""):'<p class="mu">Nenhum pagamento por aprovar.</p>';
   }
-  if(tab==="panel")v.innerHTML=h;
+  if(tab==="acc")v.innerHTML=h;
 }
 function view(){
-  var v=$("view");
+  const v=$("view");
   if(tab==="home")v.innerHTML=cur?vArtist():vHome();
-  else if(tab==="search"){
-    if(!$("qi")){v.innerHTML='<input type="text" id="qi" placeholder="🔍 Artistas ou músicas" value="'+esc(q)+'" oninput="q=this.value;sres()" style="margin-top:6px"><div id="res"></div>'}
-    sres();
-  }
+  else if(tab==="search"){if(!$("qi"))v.innerHTML=`<input type="text" id="qi" placeholder="🔍 Artistas ou músicas" value="${esc(q)}" oninput="q=this.value;sres()" style="margin-top:8px"><div id="res"></div>`;sres()}
   else if(tab==="vip")v.innerHTML=vVip();
-  else if(tab==="panel")vPanel();
+  else vAcc();
 }
 function render(){
   $("hb").textContent=user?"SAIR":"ENTRAR";$("hb").onclick=user?logout:openM;
-  var n=[["home","⌂","Início"],["search","⌕","Procurar"],["vip","★","VIP"]];
-  if(canPanel())n.push(["panel","⚙","Painel"]);
-  $("nv").innerHTML=n.map(function(x){return '<button class="'+(tab===x[0]?"on":"")+'" onclick="go(\''+x[0]+'\')"><b>'+x[1]+'</b>'+x[2]+'</button>'}).join("");
-  $("view").innerHTML="";
-  view();updateMP();
+  $("nv").innerHTML=[["home","⌂","Início"],["search","⌕","Procurar"],["vip","★","VIP"],["acc","◉","Conta"]].map(x=>`<button class="${tab===x[0]?"on":""}" onclick="go('${x[0]}')"><b>${x[1]}</b>${x[2]}</button>`).join("");
+  $("view").innerHTML="";view();updateMP();
 }
 render();loadUser();
 </script>
 </body>
 </html>
+
