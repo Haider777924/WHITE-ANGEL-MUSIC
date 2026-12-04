@@ -41,7 +41,7 @@ input:focus,select:focus{outline:0;border-color:var(--g)}
 .sr.on{background:linear-gradient(90deg,#f5b94222,transparent);box-shadow:inset 3px 0 var(--g)}.sr.on b{color:var(--g)}
 .sr .ic{width:36px;height:36px;border-radius:50%;border:1px solid #ffffff30;display:grid;place-items:center;font-size:12px}
 .vp{font-style:normal;color:var(--g);font-size:11px;letter-spacing:.1em}
-.eq{display:flex;gap:3px;align-items:flex-end;height:18px;width:36px;justify-content:center}.eq i{width:4px;background:var(--g);border-radius:2px;animation:eq 0.9s infinite ease-in-out}
+.eq{display:flex;gap:3px;align-items:flex-end;height:18px;width:22px;justify-content:center}.eq i{width:4px;background:var(--g);border-radius:2px;animation:eq 0.9s infinite ease-in-out}
 .eq i:nth-child(2){animation-delay:-.3s}.eq i:nth-child(3){animation-delay:-.6s}@keyframes eq{0%,100%{height:4px}50%{height:18px}}
 .ban{position:relative;height:260px;border-radius:24px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:18px;box-shadow:0 20px 50px #000a}
 .ban::before{content:"";position:absolute;inset:0;background:linear-gradient(transparent 30%,#050507f2)}
@@ -56,19 +56,23 @@ input:focus,select:focus{outline:0;border-color:var(--g)}
 #mp .row{padding:8px 10px;gap:10px}#mp button{background:none;border:0;color:#fff;font-size:20px;padding:6px 8px}#pp{width:42px;height:42px;border-radius:50%!important;background:#fff!important;color:#000!important;font-size:15px!important}
 #pg{height:3px;background:#ffffff1f}#pb{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--g),var(--g2))}
 #nv{position:fixed;left:0;right:0;bottom:0;z-index:6;display:flex;background:#050507ee;backdrop-filter:blur(16px);border-top:1px solid var(--bd);padding-bottom:env(safe-area-inset-bottom)}
-#nv button{flex:1;background:none;border:0;color:var(--mu);padding:9px 0 8px;font:inherit;font-size:10px;letter-spacing:.15em;text-transform:uppercase}
+#nv button{flex:1;background:none;border:0;color:var(--mu);padding:9px 0 8px;font:inherit;font-size:9px;letter-spacing:.08em;text-transform:uppercase}
 #nv button b{display:block;font-size:20px;margin-bottom:2px;font-weight:400}#nv button.on{color:var(--g);text-shadow:0 0 14px #f5b94299}
 #modal{position:fixed;inset:0;background:#000c;backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:20px;z-index:9}
 #modal .card{width:100%;max-width:380px;margin:0;background:#12121a}
 #toast{position:fixed;left:16px;right:16px;bottom:170px;background:#fff;color:#000;padding:12px;border-radius:12px;display:none;text-align:center;z-index:10;font-weight:600}
+#sheet{position:fixed;inset:0;background:#000b;backdrop-filter:blur(4px);display:none;align-items:flex-end;z-index:12}
+#sheet>div{width:100%;max-width:640px;margin:auto;background:#14141c;border-radius:22px 22px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));border:1px solid #ffffff1f;max-height:85vh;overflow:auto}
+.menu{margin-top:12px}.menu button{display:flex;gap:10px;align-items:center;width:100%;background:none;border:0;border-top:1px solid var(--bd);color:#fff;padding:15px 4px;font:inherit;text-align:left}
+.hr,.mo{background:none;border:0;color:var(--mu);font-size:22px;padding:6px 4px}.hr.on,#ph.on{color:#ff5c8a}
 </style>
 </head>
 <body>
 <header><div><small>+WA+</small><h1 class="gt">WHITE ANGEL MUSIC</h1></div><button class="b o" id="hb"></button></header>
 <main><div id="view"></div></main>
 <div id="mp"><div id="pg" onclick="seek(event)"><i id="pb"></i></div>
- <div class="row"><div id="mpi"></div><div class="i"><b id="mt">Escolhe uma música</b><small id="ma"></small><small id="tm" style="display:block;font-size:11px"></small></div><button id="pp" onclick="tg()">▶</button><button onclick="nx()">⏭</button></div></div>
-<nav id="nv"></nav><audio id="au"></audio><div id="toast"></div>
+ <div class="row"><div id="mpi"></div><div class="i"><b id="mt">Escolhe uma música</b><small id="ma"></small><small id="tm" style="display:block;font-size:11px"></small></div><button id="ph" onclick="like(nowId)" style="display:none">♡</button><button id="pp" onclick="tg()">▶</button><button onclick="nx()">⏭</button></div></div>
+<nav id="nv"></nav><audio id="au"></audio><div id="toast"></div><div id="sheet" onclick="if(event.target===this)closeSheet()"><div id="shc"></div></div>
 <div id="modal"><div class="card">
  <b class="lb2">Entrar ou criar conta</b>
  <input type="email" id="em" placeholder="Email" autocomplete="email">
@@ -79,7 +83,7 @@ input:focus,select:focus{outline:0;border-color:var(--g)}
 <script>
 const SUPABASE_URL="https://hnfossbdzsvphqunautf.supabase.co",SUPABASE_KEY="sb_publishable_ed-b2ym36wuAqEIHwauRgw_FtTS6A2f",VIP_PRICE=150,PAY_NUMBER="844456331/879834206";
 const sb=supabase.createClient(SUPABASE_URL,SUPABASE_KEY),$=id=>document.getElementById(id),au=$("au");
-let user=null,isAdmin=false,vipUntil=null,pending=false,songs=[],artists=[],myIds=[],tab="home",cur=null,pt="o",q="",nowId=null,queue=[],lastUid;const counted=new Set();
+let user=null,isAdmin=false,vipUntil=null,pending=false,songs=[],artists=[],myIds=[],tab="home",cur=null,pt="o",q="",nowId=null,queue=[],lastUid,likes=new Set(),playlists=[],pls={},libView=null,pq="",ctx=null;const counted=new Set();
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const toast=t=>{const e=$("toast");e.textContent=t;e.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display="none",3500)};
 const isVip=()=>isAdmin||(vipUntil&&new Date(vipUntil)>new Date());
@@ -90,7 +94,7 @@ const hue=n=>(n*67+20)%360;
 const fmt=n=>n>=1e6?(n/1e6).toFixed(1)+"M":n>=1e3?(n/1e3).toFixed(1)+"k":String(n),mmss=t=>isFinite(t)?Math.floor(t/60)+":"+String(Math.floor(t%60)).padStart(2,"0"):"0:00";
 const prev=(i,id)=>{const f=i.files[0],e=$(id);if(!e)return;e.style.display=f?"block":"none";if(f)e.src=URL.createObjectURL(f)};
 const openM=()=>$("modal").style.display="flex",closeM=()=>$("modal").style.display="none";
-const go=t=>{tab=t;cur=null;history.replaceState(null,"",location.pathname);render();scrollTo(0,0)};
+const go=t=>{tab=t;cur=null;libView=null;history.replaceState(null,"",location.pathname);render();scrollTo(0,0)};
 const openArtist=id=>{tab="home";cur=id;location.hash="a"+id;render();scrollTo(0,0)};
 const av=(a,n)=>{const u=photo(a),h=a?hue(a.id):0;return `<div class="av" style="width:${n}px;height:${n}px;font-size:${n/2.4}px">${u?`<img src="${u}">`:`<span style="background:linear-gradient(135deg,hsl(${h} 70% 45%),hsl(${h+50} 80% 20%))">${a?esc(a.name[0].toUpperCase()):"♪"}</span>`}</div>`};
 const cover=(s,n)=>{const u=s.cover_path?pub(s.cover_path):photo(artist(s.artist_id)),h=hue(s.id),z=`width:${n}px;height:${n}px`;return u?`<img class="cv" style="${z}" src="${u}">`:`<div class="cv" style="${z};background:linear-gradient(135deg,hsl(${h} 75% 50%),hsl(${h+50} 80% 22%));font-size:${n/2.2}px">♪</div>`};
@@ -101,7 +105,7 @@ async function loadUser(){
     const [a,v,p,m]=await Promise.all([sb.from("admins").select("user_id").eq("user_id",user.id).maybeSingle(),sb.from("vip").select("expires_at").eq("user_id",user.id).maybeSingle(),sb.from("payments").select("id").eq("user_id",user.id).eq("status","pending").limit(1),sb.rpc("my_artist_ids")]);
     isAdmin=!!a.data;vipUntil=v.data?.expires_at||null;pending=!!p.data?.length;myIds=(m.data||[]).map(x=>typeof x==="object"?Object.values(x)[0]:x);
   }
-  await loadData();render();
+  await loadLib();await loadData();render();
 }
 async function loadData(){
   const [s,a]=await Promise.all([sb.from("songs").select("*").order("created_at",{ascending:false}),sb.from("artists").select("id,name,bio,photo_path,contact,created_at").order("name")]);
@@ -119,7 +123,7 @@ async function play(id){
   const r=await sb.storage.from("songs").createSignedUrl(s.audio_path,3600);
   if(r.error)return toast("Esta música é só para VIP.");
   if(!counted.has(id)){counted.add(id);s.plays=(s.plays||0)+1;sb.rpc("add_play",{p_id:id})}
-  queue=songs.filter(x=>(!cur||x.artist_id===cur)&&(!x.is_vip||isVip())).map(x=>x.id);
+  queue=(ctx&&ctx.includes(id)?ctx:songs.filter(x=>!cur||x.artist_id===cur).map(x=>x.id)).filter(i=>{const x=songs.find(y=>y.id===i);return x&&(!x.is_vip||isVip())});
   nowId=id;au.src=r.data.signedUrl;au.play();updateMP();if(tab!=="acc")view();
 }
 const playFirst=()=>{const s=songs.find(x=>x.artist_id===cur&&(!x.is_vip||isVip()));s&&play(s.id)};
@@ -129,10 +133,10 @@ const seek=e=>{if(au.duration){const r=e.currentTarget.getBoundingClientRect();a
 au.ontimeupdate=()=>{$("pb").style.width=(au.duration?au.currentTime/au.duration*100:0)+"%";$("tm").textContent=au.src?mmss(au.currentTime)+" / "+mmss(au.duration):""};
 au.onended=nx;
 au.onplay=au.onpause=()=>{$("pp").textContent=au.paused?"▶":"❚❚";if(tab!=="acc")view()};
-function updateMP(){const s=songs.find(x=>x.id===nowId);$("mt").textContent=s?s.title:"Escolhe uma música";$("ma").textContent=s?(artName(s.artist_id)||"WHITE ANGEL"):"";$("mpi").innerHTML=s?cover(s,44):""}
+function updateMP(){const s=songs.find(x=>x.id===nowId),L=likes.has(nowId);$("mt").textContent=s?s.title:"Escolhe uma música";$("ma").textContent=s?(artName(s.artist_id)||"WHITE ANGEL"):"";$("mpi").innerHTML=s?cover(s,44):"";const h=$("ph");h.style.display=s?"block":"none";h.textContent=L?"♥":"♡";h.className=L?"on":""}
 
 /* ações */
-async function up(bucket,f){const p=Date.now()+"-"+f.name.replace(/[^a-zA-Z0-9._-]/g,"_"),r=await sb.storage.from(bucket).upload(p,f,{contentType:f.type});if(r.error){toast(r.error.message);return null}return p}
+async function up(bucket,f,pre=""){const p=pre+Date.now()+"-"+f.name.replace(/[^a-zA-Z0-9._-]/g,"_"),r=await sb.storage.from(bucket).upload(p,f,{contentType:f.type});if(r.error){toast(r.error.message);return null}return p}
 async function sendPay(){const ref=$("ref").value.trim();if(!ref)return toast("Escreve a referência da transferência.");const r=await sb.from("payments").insert({user_id:user.id,email:user.email,ref});if(r.error)return toast(r.error.message);toast("Enviado! A equipa vai confirmar.");loadUser()}
 async function beArtist(){const n=$("bn").value.trim(),f=$("bph").files[0];if(n.length<2)return toast("Escreve o teu nome artístico.");const r=await sb.rpc("become_artist",{p_name:n});if(r.error)return toast(r.error.message.includes("duplicate")?"Já tens um perfil de artista.":r.error.message);if(f){const p=await up("photos",f);if(p)await sb.from("artists").update({photo_path:p}).eq("id",r.data)}toast("Já és artista! 🎤");loadUser()}
 async function upload(){
@@ -166,12 +170,12 @@ const approve=id=>act(sb.rpc("approve_vip",{p_payment:id}),null,"VIP ativado por
 const share=()=>{const u=location.href;navigator.share?navigator.share({title:"WHITE ANGEL MUSIC",url:u}):navigator.clipboard?.writeText(u).then(()=>toast("Link copiado!"))};
 
 /* vistas */
-const row=(s,k)=>{const a=artist(s.artist_id),lock=s.is_vip&&!isVip(),on=nowId===s.id,pl=on&&!au.paused;
-  return `<div class="sr${on?" on":""}" onclick="${lock?"go('vip')":`play(${s.id})`}">${k?`<span class="nm">${k}</span>`:""}${cover(s,52)}<div class="i"><b>${esc(s.title)}</b><small>${esc(a?.name||"WHITE ANGEL")}${s.plays?` · ${fmt(s.plays)} ▶`:""}${s.is_vip?' · <em class="vp">★ VIP</em>':""}</small></div>${pl?'<span class="eq"><i></i><i></i><i></i></span>':`<span class="ic">${lock?"🔒":"▶"}</span>`}</div>`};
+const row=(s,k)=>{const a=artist(s.artist_id),lock=s.is_vip&&!isVip(),on=nowId===s.id,pl=on&&!au.paused,L=likes.has(s.id);
+  return `<div class="sr${on?" on":""}" onclick="${lock?"go('vip')":`play(${s.id})`}">${k?`<span class="nm">${k}</span>`:""}${cover(s,52)}<div class="i"><b>${esc(s.title)}</b><small>${esc(a?.name||"WHITE ANGEL")}${s.plays?` · ${fmt(s.plays)} ▶`:""}${s.is_vip?' · <em class="vp">★ VIP</em>':""}</small></div>${lock?'<span class="ic">🔒</span>':`${pl?'<span class="eq"><i></i><i></i><i></i></span>':""}<button class="hr${L?" on":""}" onclick="event.stopPropagation();like(${s.id})">${L?"♥":"♡"}</button><button class="mo" onclick="event.stopPropagation();songMenu(${s.id})">⋯</button>`}</div>`};
 const artRow=l=>`<div class="ar">${l.map(a=>`<div onclick="openArtist(${a.id})">${av(a,72)}<span>${esc(a.name)}</span></div>`).join("")}</div>`;
 function vHome(){
   const h=new Date().getHours(),f=songs.filter(s=>!s.is_vip),n=f[0];
-  return `<div class="hero"><div class="halo">WA</div><h2 class="gt">${h<12?"Bom dia":h<19?"Boa tarde":"Boa noite"}</h2><p class="mu" style="margin:0">A música da nossa terra, num só lugar.</p></div>`+
+  return `<div class="hero"><div class="halo">WA</div><h2 class="gt">${h<5?"Boa noite":h<12?"Bom dia":h<19?"Boa tarde":"Boa noite"}</h2><p class="mu" style="margin:0">A música da nossa terra, num só lugar.</p></div>`+
   (n?`<p class="lb">Em destaque</p><div class="feat" style="--h:${hue(n.id)}" onclick="play(${n.id})">${cover(n,96)}<div class="i"><small class="gd">★ NOVO</small><h3>${esc(n.title)}</h3><small>${esc(artName(n.artist_id)||"WHITE ANGEL")}</small></div><span class="pb">▶</span></div>`:"")+
   `<p class="lb">Artistas</p>${artists.length?artRow(artists):'<p class="mu">Ainda sem artistas. Vai a Conta → Tornar-me artista.</p>'}<p class="lb">Músicas</p>${f.length?f.map(s=>row(s)).join(""):'<p class="mu">Ainda sem músicas.</p>'}`;
 }
@@ -221,16 +225,88 @@ async function vAcc(){
   }
   if(tab==="acc")v.innerHTML=h;
 }
+const openSheet=h=>{$("shc").innerHTML=h;$("sheet").style.display="flex"},closeSheet=()=>$("sheet").style.display="none";
+async function loadLib(){
+  likes=new Set();playlists=[];pls={};if(!user)return;
+  const [l,p,ps]=await Promise.all([sb.from("likes").select("song_id").order("created_at",{ascending:false}),sb.from("playlists").select("*").order("created_at",{ascending:false}),sb.from("playlist_songs").select("playlist_id,song_id").order("added_at")]);
+  likes=new Set((l.data||[]).map(x=>x.song_id));playlists=p.data||[];(ps.data||[]).forEach(x=>(pls[x.playlist_id]??=[]).push(x.song_id));
+}
+async function like(id){
+  if(!user)return openM();const on=likes.has(id);
+  const r=on?await sb.from("likes").delete().eq("song_id",id):await sb.from("likes").insert({song_id:id});
+  if(r.error)return toast(r.error.message);
+  on?likes.delete(id):likes.add(id);toast(on?"Removida das favoritas":"Adicionada às favoritas ♥");updateMP();if(tab!=="acc")view();
+}
+function songMenu(id){
+  const s=songs.find(x=>x.id===id),L=likes.has(id);
+  openSheet(`<div class="row">${cover(s,52)}<div class="i"><b>${esc(s.title)}</b><small>${esc(artName(s.artist_id))}</small></div></div><div class="menu"><button onclick="like(${id});closeSheet()">${L?"♥ Remover das favoritas":"♡ Adicionar às favoritas"}</button><button onclick="addToPl(${id})">＋ Adicionar à playlist</button>${s.artist_id?`<button onclick="closeSheet();openArtist(${s.artist_id})">🎤 Ir para o artista</button>`:""}${typeof libView==="number"&&tab==="lib"?`<button onclick="rmFromPl(${libView},${id})">− Remover desta playlist</button>`:""}</div>`);
+}
+function addToPl(id){
+  if(!user){closeSheet();return openM()}
+  openSheet(`<b class="lb2">Adicionar à playlist</b><div class="menu"><button onclick="plForm(0,${id})">＋ Nova playlist</button>${playlists.map(p=>`<button onclick="plAdd(${p.id},${id})">${plCover(p,40)}<span>${esc(p.name)}</span></button>`).join("")}</div>`);
+}
+async function plAdd(pid,sid){
+  const r=await sb.from("playlist_songs").insert({playlist_id:pid,song_id:sid});
+  if(r.error)return toast(r.error.message.includes("duplicate")?"Já está nesta playlist.":r.error.message);
+  (pls[pid]??=[]).push(sid);closeSheet();toast("Adicionada à playlist ✓");if(tab==="lib")view();
+}
+async function rmFromPl(pid,sid){
+  const r=await sb.from("playlist_songs").delete().eq("playlist_id",pid).eq("song_id",sid);
+  if(r.error)return toast(r.error.message);
+  pls[pid]=(pls[pid]||[]).filter(x=>x!==sid);closeSheet();view();
+}
+function plForm(id,add){
+  if(!user){return openM()}
+  const p=id?playlists.find(x=>x.id===id):null;
+  openSheet(`<b class="lb2">${p?"Editar playlist":"Nova playlist"}</b><div class="row"><img id="plp" class="cv" style="width:96px;height:96px;${p?.cover_path?"":"display:none"}" src="${p?.cover_path?pub(p.cover_path):""}"><div class="i"><small>Imagem da playlist (qualquer foto)</small><input type="file" id="plf" accept="image/*" onchange="prev(this,'plp')"></div></div><input type="text" id="pln" placeholder="Nome da playlist" maxlength="60" value="${esc(p?.name||"")}"><input type="text" id="pld" placeholder="Descrição (opcional)" value="${esc(p?.descr||"")}"><button class="b" onclick="savePl(${id||0},${add||0})">${p?"GUARDAR":"CRIAR"}</button>`);
+}
+async function savePl(id,add){
+  const n=$("pln").value.trim();if(!n)return toast("Dá um nome à playlist.");
+  const f=$("plf").files[0],d={name:n,descr:$("pld").value.trim()||null};
+  if(f){const p=await up("photos",f,user.id+"/");if(!p)return;d.cover_path=p}
+  const r=id?await sb.from("playlists").update(d).eq("id",id):await sb.from("playlists").insert(d).select().single();
+  if(r.error)return toast(r.error.message);
+  if(!id&&add)await sb.from("playlist_songs").insert({playlist_id:r.data.id,song_id:add});
+  closeSheet();toast(id?"Playlist guardada!":"Playlist criada!");await loadLib();if(!id){tab="lib";libView=r.data.id}render();
+}
+async function delPl(id){
+  if(!confirm("Apagar esta playlist?"))return;
+  const r=await sb.from("playlists").delete().eq("id",id);if(r.error)return toast(r.error.message);
+  libView=null;toast("Playlist apagada.");await loadLib();render();
+}
+const plCover=(p,n)=>{const z=`width:${n}px;height:${n}px`;if(p.cover_path)return `<img class="cv" style="${z}" src="${pub(p.cover_path)}">`;const f=songs.find(x=>x.id===(pls[p.id]||[])[0]);if(f)return cover(f,n);const h=hue(p.id+7);return `<div class="cv" style="${z};background:linear-gradient(135deg,hsl(${h} 70% 45%),hsl(${h+60} 80% 20%));font-size:${n/2.2}px">♪</div>`};
+function playCtx(sh){
+  let ids=(ctx||[]).filter(i=>{const x=songs.find(y=>y.id===i);return x&&(!x.is_vip||isVip())});
+  if(!ids.length)return toast("Esta lista não tem músicas.");
+  if(sh)ids=ids.sort(()=>Math.random()-.5);ctx=ids;play(ids[0]);
+}
+function vLib(){
+  if(!user)return `<div class="card c"><div class="halo">♥</div><b class="lb2">A tua biblioteca</b><p class="mu">Entra para guardar favoritas e criar playlists.</p><button class="b" onclick="openM()">ENTRAR / CRIAR CONTA</button></div>`;
+  if(libView)return vPlDetail();
+  return `<div class="row" style="margin:16px 0 8px"><h2 class="gt" style="margin:0;flex:1;font-size:24px">A tua biblioteca</h2><button class="b" onclick="plForm()">＋ CRIAR</button></div><div class="sr" onclick="libView='liked';render()"><div class="cv" style="width:60px;height:60px;background:linear-gradient(135deg,#7c5cff,#34d3b0);font-size:26px;color:#fff">♥</div><div class="i"><b>Músicas que gostei</b><small>Playlist · ${likes.size} música(s)</small></div></div>${playlists.map(p=>`<div class="sr" onclick="libView=${p.id};render()">${plCover(p,60)}<div class="i"><b>${esc(p.name)}</b><small>Playlist · ${(pls[p.id]||[]).length} música(s)</small></div></div>`).join("")}${playlists.length?"":'<p class="mu">Cria a tua primeira playlist com o botão ＋ CRIAR.</p>'}`;
+}
+function vPlDetail(){
+  const liked=libView==="liked",p=liked?null:playlists.find(x=>x.id===libView);
+  if(!liked&&!p){libView=null;return vLib()}
+  const l=(liked?[...likes]:(pls[p.id]||[])).map(i=>songs.find(x=>x.id===i)).filter(Boolean);ctx=l.map(x=>x.id);
+  const big=liked?'<div class="cv" style="width:170px;height:170px;background:linear-gradient(135deg,#7c5cff,#34d3b0);font-size:70px;color:#fff">♥</div>':plCover(p,170);
+  return `<button class="bk" onclick="libView=null;render()">‹ BIBLIOTECA</button><div class="hero"><div style="display:flex;justify-content:center;margin-bottom:12px;filter:drop-shadow(0 14px 30px #000a)">${big}</div><h2 class="gt" style="font-size:26px">${esc(liked?"Músicas que gostei":p.name)}</h2>${p?.descr?`<p class="mu">${esc(p.descr)}</p>`:""}<small>${l.length} música(s)</small><div class="row" style="justify-content:center;margin-top:12px"><button class="pl" onclick="playCtx(false)">▶</button><button class="b o" onclick="playCtx(true)">⤮ ALEATÓRIO</button>${liked?"":`<button class="b o" onclick="plForm(${p.id})">✎</button><button class="b o" onclick="delPl(${p.id})">🗑</button>`}</div></div>${l.map((x,i)=>row(x,i+1)).join("")||'<p class="mu">Ainda sem músicas.</p>'}${liked?"":`<p class="lb">Adicionar músicas</p><input type="text" id="pq" placeholder="🔍 Procurar músicas para adicionar" value="${esc(pq)}" oninput="pq=this.value;pres()"><div id="pres"></div>`}`;
+}
+function pres(){
+  const p=playlists.find(x=>x.id===libView);if(!p||!$("pres"))return;const have=new Set(pls[p.id]||[]),k=pq.trim().toLowerCase();
+  $("pres").innerHTML=songs.filter(x=>!have.has(x.id)&&(!x.is_vip||isVip())&&(!k||x.title.toLowerCase().includes(k)||artName(x.artist_id).toLowerCase().includes(k))).slice(0,12).map(x=>`<div class="sr">${cover(x,44)}<div class="i"><b>${esc(x.title)}</b><small>${esc(artName(x.artist_id))}</small></div><button class="b o" onclick="plAdd(${p.id},${x.id})">＋</button></div>`).join("")||'<p class="mu">Nada para adicionar.</p>';
+}
 function view(){
-  const v=$("view");
+  const v=$("view");ctx=null;
   if(tab==="home")v.innerHTML=cur?vArtist():vHome();
   else if(tab==="search"){if(!$("qi"))v.innerHTML=`<input type="text" id="qi" placeholder="🔍 Artistas ou músicas" value="${esc(q)}" oninput="q=this.value;sres()" style="margin-top:8px"><div id="res"></div>`;sres()}
+  else if(tab==="lib"){v.innerHTML=vLib();if($("pres"))pres()}
   else if(tab==="vip")v.innerHTML=vVip();
   else vAcc();
 }
 function render(){
   $("hb").textContent=user?"SAIR":"ENTRAR";$("hb").onclick=user?logout:openM;
-  $("nv").innerHTML=[["home","⌂","Início"],["search","⌕","Procurar"],["vip","★","VIP"],["acc","◉","Conta"]].map(x=>`<button class="${tab===x[0]?"on":""}" onclick="go('${x[0]}')"><b>${x[1]}</b>${x[2]}</button>`).join("");
+  $("nv").innerHTML=[["home","⌂","Início"],["search","⌕","Procurar"],["lib","▤","Biblioteca"],["vip","★","VIP"],["acc","◉","Conta"]].map(x=>`<button class="${tab===x[0]?"on":""}" onclick="go('${x[0]}')"><b>${x[1]}</b>${x[2]}</button>`).join("");
   $("view").innerHTML="";view();updateMP();
 }
 render();loadUser();
