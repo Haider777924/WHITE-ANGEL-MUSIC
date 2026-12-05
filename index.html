@@ -85,7 +85,8 @@ a{color:var(--g)}.pk{margin:8px 0;padding-left:18px;color:var(--mu)}
 </div></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
-const SUPABASE_URL="https://hnfossbdzsvphqunautf.supabase.co",SUPABASE_KEY="sb_publishable_ed-b2ym36wuAqEIHwauRgw_FtTS6A2f",VIP_PRICE=150,PAY_NUMBER="876116643",PAY_NAME="e-Mola (Movitel)",FEE=10,KIND={album:"Álbum",ep:"EP",single:"Single"};
+const SUPABASE_URL="https://hnfossbdzsvphqunautf.supabase.co",SUPABASE_KEY="sb_publishable_ed-b2ym36wuAqEIHwauRgw_FtTS6A2f",KIND={album:"Álbum",ep:"EP",single:"Single"};
+let VIP_PRICE=150,PAY_NUMBER="876116643",PAY_NAME="e-Mola (Movitel)",FEE=10,users=null,uq="";
 const sb=supabase.createClient(SUPABASE_URL,SUPABASE_KEY),$=id=>document.getElementById(id),au=$("au");
 let user=null,isAdmin=false,vipUntil=null,pending=false,songs=[],artists=[],myIds=[],tab="home",cur=null,pt="o",q="",nowId=null,queue=[],lastUid,likes=new Set(),playlists=[],pls={},libView=null,pq="",ctx=null,albums=[],mySales=[],payouts=[],shared=null,alb=null,bought=new Set(),myOrders=new Set();const counted=new Set();
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -120,8 +121,9 @@ async function loadUser(){
   await loadLib();await loadData();render();
 }
 async function loadData(){
-  const [s,a,al]=await Promise.all([sb.from("songs").select("*").order("created_at",{ascending:false}),sb.from("artists").select("id,name,bio,photo_path,contact,instagram,youtube,whatsapp,created_at").order("name"),sb.from("albums").select("*").order("created_at",{ascending:false})]);
+  const [s,a,al,se]=await Promise.all([sb.from("songs").select("*").order("created_at",{ascending:false}),sb.from("artists").select("id,name,bio,photo_path,contact,instagram,youtube,whatsapp,created_at").order("name"),sb.from("albums").select("*").order("created_at",{ascending:false}),sb.from("settings").select("key,value")]);
   songs=s.data||[];artists=a.data||[];albums=al.data||[];
+  (se.data||[]).forEach(x=>{const n=parseInt(x.value);if(x.key==="vip_price"&&n>0)VIP_PRICE=n;if(x.key==="pay_number"&&x.value)PAY_NUMBER=x.value;if(x.key==="pay_name"&&x.value)PAY_NAME=x.value;if(x.key==="fee"&&n>=0&&n<=90)FEE=n});
   const sp=location.hash.match(/^#p(\d+)$/);if(sp&&!shared)await loadShared(+sp[1]);
   const m=location.hash.match(/^#a(\d+)$/);if(m&&!cur&&artist(+m[1])){cur=+m[1];tab="home"}
 }
@@ -210,7 +212,7 @@ function vVip(){
   if(!user)h=`<div class="card c"><div class="halo">★</div><b class="lb2">VIP da plataforma</b><p class="mu">Entra na tua conta para ouvir as músicas exclusivas de todos os artistas antes de toda a gente.</p><button class="b" onclick="openM()">ENTRAR / CRIAR CONTA</button></div>`;
   else if(isVip())h=`<div class="card c"><div class="halo gd">★</div><b style="color:var(--ok)">✅ És VIP${isAdmin?"":" até "+new Date(vipUntil).toLocaleDateString("pt-PT")}</b></div>`;
   else if(pending)h=`<div class="card c"><b>⏳ Pagamento em análise</b><p class="mu">Assim que for confirmado, ficas VIP.</p></div>`;
-  else h=`<div class="card"><b class="lb2">★ VIP da plataforma · ${VIP_PRICE} MT/mês</b><p class="mu">Um só VIP desbloqueia as músicas exclusivas de <b style="color:#fff">todos os artistas</b>, durante 30 dias.</p><p class="mu">1. Envia ${VIP_PRICE} MT por ${PAY_NAME} para <b style="color:#fff">${PAY_NUMBER}</b> <button class="b o" style="padding:4px 10px" onclick="navigator.clipboard?.writeText('${PAY_NUMBER}');toast('Número copiado')">COPIAR</button><br>2. Escreve abaixo a referência da transferência.<br>3. Quando confirmarmos, ficas VIP.</p><input type="text" id="ref" placeholder="Referência / número da transação"><button class="b" onclick="sendPay()">ENVIAR PAGAMENTO</button></div>`;
+  else h=`<div class="card"><b class="lb2">★ VIP da plataforma · ${VIP_PRICE} MT/mês</b><p class="mu">Um só VIP desbloqueia as músicas exclusivas de <b style="color:#fff">todos os artistas</b>, durante 30 dias.</p><p class="mu">1. Envia ${VIP_PRICE} MT por ${esc(PAY_NAME)} para <b style="color:#fff">${esc(PAY_NUMBER)}</b> <button class="b o" style="padding:4px 10px" onclick="copyNum()">COPIAR</button><br>2. Escreve abaixo a referência da transferência.<br>3. Quando confirmarmos, ficas VIP.</p><input type="text" id="ref" placeholder="Referência / número da transação"><button class="b" onclick="sendPay()">ENVIAR PAGAMENTO</button></div>`;
   const v=songs.filter(s=>s.is_vip);
   return h+`<p class="lb">Exclusivas VIP</p>${v.map(s=>row(s)).join("")||'<p class="mu">Sem lançamentos em breve.</p>'}`;
 }
@@ -220,7 +222,7 @@ async function vAcc(){
   const mn=mine(),ad=isAdmin;
   let h=`<div class="card row">${av(mn[0],58)}<div class="i"><b>${esc(mn[0]?.name||user.email)}</b><small>${esc(user.email)}</small></div></div><div class="chips">${ad?"<i>ADMIN</i>":""}${mn.length?"<i>ARTISTA</i>":""}${isVip()?'<i class="gd">★ VIP</i>':""}</div>`;
   if(!mn.length&&!ad){v.innerHTML=h+`<div class="card"><b class="lb2">🎤 Tornar-me artista</b><p class="mu">Qualquer pessoa pode publicar a sua música aqui. Escolhe o teu nome artístico e começa.</p><input type="text" id="bn" placeholder="Nome artístico"><div class="row"><img id="bphp" class="cv" style="width:64px;height:64px;display:none;border-radius:50%"><div class="i"><small>Foto de artista (opcional)</small><input type="file" id="bph" accept="image/*" onchange="prev(this,'bphp')"></div></div><button class="b" onclick="beArtist()">CRIAR PERFIL DE ARTISTA</button></div>`;return}
-  const t=[["o","Resumo"],["m","Músicas"],["al","Álbuns"]];if(mn.length)t.push(["g","Ganhos"],["f","Perfil"]);if(ad)t.push(["a","Artistas"],["p","Pagamentos"]);
+  const t=[["o","Resumo"],["m","Músicas"],["al","Álbuns"]];if(mn.length)t.push(["g","Ganhos"],["f","Perfil"]);if(ad)t.push(["a","Artistas"],["u","Utilizadores"],["p","Pagamentos"],["s","Definições"]);
   if(!t.some(x=>x[0]===pt))pt="o";
   h+=`<div class="sub">${t.map(x=>`<button class="${pt===x[0]?"on":""}" onclick="pt='${x[0]}';vAcc()">${x[1]}</button>`).join("")}</div>`;
   if(pt==="o"){
@@ -235,7 +237,12 @@ async function vAcc(){
     h+=`<div class="card"><div style="text-align:center;margin-bottom:10px">${av(a,110)}</div><b class="lb2">O meu perfil</b><input type="text" id="pn" value="${esc(a.name)}" placeholder="Nome artístico"><input type="text" id="pbio" value="${esc(a.bio||"")}" placeholder="Bio"><input type="email" id="pc" value="${esc(a.contact||"")}" placeholder="Email de contacto público (opcional)"><input type="text" id="pig" value="${esc(a.instagram||"")}" placeholder="Instagram (@utilizador)"><input type="text" id="pyt" value="${esc(a.youtube||"")}" placeholder="Link do canal YouTube (https://…)"><input type="text" id="pwa" value="${esc(a.whatsapp||"")}" placeholder="WhatsApp (ex.: 84 123 4567)"><small>Foto do artista (aparece no teu perfil)</small><input type="file" id="pf" accept="image/*"><button class="b" onclick="saveProfile()">GUARDAR</button><p class="mu" style="font-size:12px">O teu email de login nunca é mostrado. Só o de contacto, se o escreveres.</p></div>`;
   }else if(pt==="a"){
     h+=`<div class="card"><b class="lb2">Novo artista</b><input type="text" id="an" placeholder="Nome artístico"><input type="email" id="ae" placeholder="Email do artista (é o login dele)"><input type="text" id="ab" placeholder="Bio (opcional)"><small>Foto</small><input type="file" id="ap" accept="image/*"><button class="b" onclick="addArtist()">ADICIONAR ARTISTA</button></div>`+
-    artists.map(a=>`<div class="card row">${av(a,44)}<div class="i"><b>${esc(a.name)}</b><small>${songs.filter(s=>s.artist_id===a.id).length} música(s)</small></div><button class="b o" onclick="delArtist(${a.id})">✕</button></div>`).join("");
+    artists.map(a=>`<div class="card row">${av(a,44)}<div class="i"><b>${esc(a.name)}</b><small>${songs.filter(s=>s.artist_id===a.id).length} música(s)</small></div><button class="b o" onclick="artForm(${a.id})">✎</button><button class="b o" onclick="delArtist(${a.id})">✕</button></div>`).join("");
+  }else if(pt==="u"){
+    if(!users)await loadUsers();
+    h+=`<input type="text" id="usq" placeholder="🔍 Procurar por email" value="${esc(uq)}" oninput="uq=this.value;$('ul').innerHTML=ulist()"><p class="mu" style="font-size:12px">${users.length} conta(s) mais recentes.</p><div id="ul">${ulist()}</div>`;
+  }else if(pt==="s"){
+    h+=`<div class="card"><b class="lb2">Definições da plataforma</b><small>Preço do VIP (MT por 30 dias)</small><input type="text" id="s1" inputmode="numeric" value="${VIP_PRICE}"><small>Número que recebe os pagamentos (9 dígitos)</small><input type="text" id="s2" inputmode="numeric" value="${esc(PAY_NUMBER)}"><small>Método mostrado ao cliente (ex.: e-Mola (Movitel))</small><input type="text" id="s3" value="${esc(PAY_NAME)}"><small>Comissão da plataforma nas vendas (%)</small><input type="text" id="s4" inputmode="numeric" value="${FEE}"><button class="b" onclick="saveSettings()">GUARDAR</button><p class="mu" style="font-size:12px">Mudar a comissão afeta o saldo ainda não levantado dos artistas.</p></div>`;
   }else if(pt==="al"){
     const l=albums.filter(x=>ad||myIds.includes(x.artist_id));
     h+=`<div class="card"><b class="lb2">Novo álbum / EP / single</b><input type="text" id="alt" placeholder="Título"><select id="alk"><option value="album">Álbum</option><option value="ep">EP</option><option value="single">Single</option></select><input type="text" id="aly" inputmode="numeric" placeholder="Ano" value="${new Date().getFullYear()}"><select id="alar">${(ad?artists:mn).map(a=>`<option value="${a.id}">${esc(a.name)}</option>`).join("")}</select><div class="row"><img id="alp" class="cv" style="width:84px;height:84px;display:none"><div class="i"><small>Capa</small><input type="file" id="alf" accept="image/*" onchange="prev(this,'alp')"></div></div><button class="b" onclick="addAlbum()">CRIAR</button><p class="mu" style="font-size:12px">Depois escolhe este lançamento ao publicar cada música.</p></div>`+
@@ -331,7 +338,7 @@ function vAlbum(){
 }
 function buySheet(id){
   if(!user)return openM();const s=songs.find(x=>x.id===id);
-  openSheet(`<div class="row">${cover(s,60)}<div class="i"><b>${esc(s.title)}</b><small>${esc(artName(s.artist_id))}</small></div><h3 class="gt" style="margin:0">${s.price} MT</h3></div>`+(myOrders.has(id)?'<p class="mu">⏳ O teu pagamento está em análise. Assim que for confirmado, a música fica desbloqueada na tua conta.</p>':`<p class="mu">1. Envia <b style="color:#fff">${s.price} MT</b> por ${PAY_NAME} para <b style="color:#fff">${PAY_NUMBER}</b>.<br>2. Escreve abaixo a referência da transferência.</p><input type="text" id="oref" placeholder="Referência / número da transação"><button class="b" onclick="sendOrder(${id})">ENVIAR PAGAMENTO</button>`));
+  openSheet(`<div class="row">${cover(s,60)}<div class="i"><b>${esc(s.title)}</b><small>${esc(artName(s.artist_id))}</small></div><h3 class="gt" style="margin:0">${s.price} MT</h3></div>`+(myOrders.has(id)?'<p class="mu">⏳ O teu pagamento está em análise. Assim que for confirmado, a música fica desbloqueada na tua conta.</p>':`<p class="mu">1. Envia <b style="color:#fff">${s.price} MT</b> por ${esc(PAY_NAME)} para <b style="color:#fff">${esc(PAY_NUMBER)}</b>.<br>2. Escreve abaixo a referência da transferência.</p><input type="text" id="oref" placeholder="Referência / número da transação"><button class="b" onclick="sendOrder(${id})">ENVIAR PAGAMENTO</button>`));
 }
 async function sendOrder(id){
   const ref=$("oref").value.trim(),s=songs.find(x=>x.id===id);if(ref.length<3)return toast("Escreve a referência da transferência.");
@@ -355,6 +362,29 @@ async function reqPayout(aid,disp){
 const approveOrder=id=>act(sb.rpc("approve_order",{p_id:id}),null,"Compra confirmada ✓");
 const rejectOrder=id=>act(sb.from("orders").update({status:"rejected"}).eq("id",id),"Recusar este pagamento?","Recusado.");
 const setPayout=(id,st)=>act(sb.rpc("set_payout",{p_id:id,p_status:st}),st==="rejected"?"Recusar este levantamento?":null,st==="paid"?"Marcado como pago ✓":"Recusado.");
+const copyNum=()=>{navigator.clipboard?.writeText(PAY_NUMBER);toast("Número copiado")};
+const fd=d=>new Date(d).toLocaleDateString("pt-PT");
+async function loadUsers(){const r=await sb.rpc("admin_users");if(r.error){toast(r.error.message);users=[]}else users=r.data||[]}
+function ulist(){
+  const k=uq.trim().toLowerCase(),now=new Date();
+  return users.filter(u=>!k||u.mail.toLowerCase().includes(k)).map(u=>{const v=u.vip_until&&new Date(u.vip_until)>now;
+    return `<div class="card"><b style="word-break:break-all">${esc(u.mail)}</b><small style="display:block;margin:4px 0 10px">Criada ${fd(u.created)} · ${u.confirmed?"✅ confirmado":"⚠ por confirmar"}${v?" · ★ VIP até "+fd(u.vip_until):""}${u.admin?" · ADMIN":""}${u.artist_names?" · 🎤 "+esc(u.artist_names):""}</small><div class="row" style="flex-wrap:wrap;gap:6px"><button class="b o" onclick="uvip('${u.uid}',30)">+30 DIAS VIP</button>${v?`<button class="b o" onclick="uvip('${u.uid}',0)">− VIP</button>`:""}${u.confirmed?"":`<button class="b g" onclick="ucf('${u.uid}')">CONFIRMAR EMAIL</button>`}<button class="b o" onclick="uadm('${u.uid}',${!u.admin})">${u.admin?"REMOVER ADMIN":"TORNAR ADMIN"}</button></div></div>`}).join("")||'<p class="mu">Nenhuma conta.</p>';
+}
+const uvip=(id,d)=>{users=null;return act(sb.rpc("admin_set_vip",{p_user:id,p_days:d}),null,d>0?"VIP +"+d+" dias ✓":"VIP removido.")};
+const ucf=id=>{users=null;return act(sb.rpc("admin_confirm_user",{p_user:id}),null,"Email confirmado ✓")};
+const uadm=(id,on)=>{users=null;return act(sb.rpc("admin_set_admin",{p_user:id,p_on:on}),on?"Dar acesso de administrador a esta conta?":"Remover o acesso de administrador desta conta?",on?"Agora é admin ✓":"Admin removido.")};
+async function saveSettings(){
+  const v=parseInt($("s1").value),n=$("s2").value.replace(/\s/g,""),m=$("s3").value.trim(),f=parseInt($("s4").value);
+  if(!(v>0&&v<=100000))return toast("Preço do VIP inválido.");if(!/^\d{9}$/.test(n))return toast("O número deve ter 9 dígitos.");if(!m||m.length>40)return toast("Escreve o método de pagamento.");if(!(f>=0&&f<=90))return toast("Comissão entre 0 e 90.");
+  const r=await sb.from("settings").upsert([{key:"vip_price",value:String(v)},{key:"pay_number",value:n},{key:"pay_name",value:m},{key:"fee",value:String(f)}]);
+  if(r.error)return toast(r.error.message);toast("Guardado!");loadUser();
+}
+function artForm(id){const a=artist(id);openSheet(`<b class="lb2">Editar artista</b><input type="text" id="ean" value="${esc(a.name)}" placeholder="Nome"><input type="text" id="eab" value="${esc(a.bio||"")}" placeholder="Bio"><input type="email" id="eac" value="${esc(a.contact||"")}" placeholder="Email de contacto público"><small>Nova foto (opcional)</small><input type="file" id="eaf" accept="image/*"><button class="b" onclick="saveArt(${id})">GUARDAR</button>`)}
+async function saveArt(id){
+  const f=$("eaf").files[0],d={name:$("ean").value.trim()||artist(id).name,bio:$("eab").value.trim()||null,contact:$("eac").value.trim()||null};
+  if(f){const p=await up("photos",f);if(!p)return;d.photo_path=p}
+  const r=await sb.from("artists").update(d).eq("id",id);if(r.error)return toast(r.error.message);closeSheet();toast("Guardado!");loadUser();
+}
 function vLib(){
   if(!user)return `<div class="card c"><div class="halo">♥</div><b class="lb2">A tua biblioteca</b><p class="mu">Entra para guardar favoritas e criar playlists.</p><button class="b" onclick="openM()">ENTRAR / CRIAR CONTA</button></div>`;
   if(libView)return vPlDetail();
@@ -388,4 +418,5 @@ render();loadUser();
 </script>
 </body>
 </html>
+
 
