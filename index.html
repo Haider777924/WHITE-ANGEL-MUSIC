@@ -49,8 +49,8 @@ input:focus,select:focus{outline:0;border-color:var(--g)}
 .pl{width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,var(--g),var(--g2));color:#140c00;border:0;font-size:20px;box-shadow:0 8px 30px #f5b94255}
 .st{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:6px}.nm{width:18px;text-align:center;color:var(--mu);font-size:13px;margin-right:-4px}
 .bk{background:none;border:0;color:var(--mu);font:inherit;font-size:12px;letter-spacing:.2em;padding:10px 0}
-.chips{display:flex;gap:6px;margin:-2px 0 12px}.chips i{font-style:normal;font-size:10px;letter-spacing:.15em;padding:4px 10px;border-radius:99px;border:1px solid #ffffff30}.chips i.gd{border-color:var(--g)}
-.sub{display:flex;gap:6px;margin-bottom:14px;overflow-x:auto}.sub button{flex:1;white-space:nowrap;padding:10px 12px;border:1px solid var(--bd);background:var(--gl);color:var(--mu);border-radius:999px;font:inherit;font-size:12px;letter-spacing:.08em}
+.chips{display:flex;gap:8px;margin:2px 0 16px;flex-wrap:wrap}.chips i{font-style:normal;font-size:10px;letter-spacing:.15em;padding:4px 10px;border-radius:99px;border:1px solid #ffffff30}.chips i.gd{border-color:var(--g)}
+.sub{display:flex;gap:10px;margin:6px -16px 20px;padding:2px 16px 6px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}.sub::-webkit-scrollbar{display:none}.sub button{flex:0 0 auto;white-space:nowrap;padding:11px 20px;border:1px solid var(--bd);background:var(--gl);color:var(--mu);border-radius:999px;font:inherit;font-size:12px;letter-spacing:.08em}
 .sub button.on{background:#fff;color:#000;font-weight:800}
 #mp{position:fixed;left:8px;right:8px;bottom:calc(66px + env(safe-area-inset-bottom));max-width:624px;margin:auto;background:#12121aee;backdrop-filter:blur(20px);border:1px solid #ffffff22;border-radius:18px;overflow:hidden;box-shadow:0 10px 40px #000a;z-index:6}
 #mp .row{padding:8px 10px;gap:10px}#mp button{background:none;border:0;color:#fff;font-size:20px;padding:6px 8px}#pp{width:42px;height:42px;border-radius:50%!important;background:#fff!important;color:#000!important;font-size:15px!important}
@@ -80,6 +80,7 @@ a{color:var(--g)}.pk{margin:8px 0;padding-left:18px;color:var(--mu)}
  <input type="email" id="em" placeholder="Email" autocomplete="email">
  <input type="password" id="pw" placeholder="Password (mín. 6 caracteres)" autocomplete="current-password">
  <label class="ck" style="font-size:12px"><input type="checkbox" id="tc"> Li e aceito os <a href="termos.html" target="_blank">Termos</a> e a <a href="privacidade.html" target="_blank">Privacidade</a> (ao criar conta)</label>
+ <button class="b o" id="rs" style="display:none;width:100%;margin-bottom:10px" onclick="resend()">REENVIAR EMAIL DE CONFIRMAÇÃO</button>
  <div class="row"><button class="b" onclick="login()">ENTRAR</button><button class="b o" onclick="signup()">CRIAR CONTA</button><button class="b o" onclick="closeM()">✕</button></div>
 </div></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
@@ -125,8 +126,10 @@ async function loadData(){
   const m=location.hash.match(/^#a(\d+)$/);if(m&&!cur&&artist(+m[1])){cur=+m[1];tab="home"}
 }
 sb.auth.onAuthStateChange((_e,s)=>{const id=s?.user?.id||null;if(id!==lastUid){lastUid=id;setTimeout(loadUser,0)}});
-async function login(){const r=await sb.auth.signInWithPassword({email:$("em").value.trim(),password:$("pw").value});if(r.error)return toast(r.error.message);closeM();toast("Bem-vindo!")}
-async function signup(){if(!$("tc").checked)return toast("Aceita os Termos e a Privacidade para criar conta.");const r=await sb.auth.signUp({email:$("em").value.trim(),password:$("pw").value});if(r.error)return toast(r.error.message);closeM();toast(r.data.session?"Conta criada!":"Conta criada. Confirma o teu email.")}
+const authErr=m=>/not confirmed/i.test(m)?"Confirma o teu email primeiro (vê também o spam).":/invalid login/i.test(m)?"Email ou password incorretos.":/already registered/i.test(m)?"Este email já tem conta. Carrega em ENTRAR.":/security purposes|rate limit/i.test(m)?"Muitos pedidos. Espera 1 minuto e tenta outra vez.":m;
+async function login(){const r=await sb.auth.signInWithPassword({email:$("em").value.trim(),password:$("pw").value});if(r.error){$("rs").style.display=/not confirmed/i.test(r.error.message)?"block":"none";return toast(authErr(r.error.message))}closeM();toast("Bem-vindo!")}
+async function resend(){const r=await sb.auth.resend({type:"signup",email:$("em").value.trim()});toast(r.error?authErr(r.error.message):"Email de confirmação reenviado. Vê também o spam.")}
+async function signup(){if(!$("tc").checked)return toast("Aceita os Termos e a Privacidade para criar conta.");const r=await sb.auth.signUp({email:$("em").value.trim(),password:$("pw").value});if(r.error)return toast(authErr(r.error.message));closeM();toast(r.data.session?"Conta criada!":"Conta criada. Confirma o teu email.")}
 async function logout(){await sb.auth.signOut();tab="home";cur=null}
 
 /* player */
@@ -385,3 +388,4 @@ render();loadUser();
 </script>
 </body>
 </html>
+
