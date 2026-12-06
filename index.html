@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#050507">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="WA Music">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="description" content="WHITE ANGEL MUSIC · a música da nossa terra">
 <title>WHITE ANGEL MUSIC</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='28' fill='black' stroke='%23f5b942' stroke-width='4'/%3E%3Ctext x='32' y='41' font-size='24' font-weight='700' text-anchor='middle' fill='white' font-family='sans-serif'%3EWA%3C/text%3E%3C/svg%3E">
@@ -67,6 +73,31 @@ input:focus,select:focus{outline:0;border-color:var(--g)}
 .hr,.mo{background:none;border:0;color:var(--mu);font-size:22px;padding:6px 4px}.hr.on,#ph.on{color:#ff5c8a}
 textarea{width:100%;padding:12px;margin:6px 0 10px;border-radius:12px;border:1px solid var(--bd);background:#00000066;color:#fff;font:inherit;resize:vertical}
 a{color:var(--g)}.pk{margin:8px 0;padding-left:18px;color:var(--mu)}
+/* ecrãs grandes: PC e TV */
+button,.sr,.ar>div,.feat,#pg{cursor:pointer}
+.sr:hover{background:var(--gl)}.b:hover{filter:brightness(1.1)}
+button:focus-visible,a:focus-visible,.sr:focus-visible,.ar>div:focus-visible,.feat:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--g);outline-offset:2px;border-radius:14px}
+@media (min-width:900px){
+ body{padding-bottom:110px}
+ header{max-width:none;margin:0;padding:14px 40px 14px 24px;z-index:8;border-bottom:1px solid var(--bd)}
+ main{max-width:none;margin:0 0 0 220px;padding:0 40px}
+ #view{max-width:920px}
+ #nv{top:0;bottom:86px;right:auto;width:220px;flex-direction:column;justify-content:flex-start;padding:92px 12px 0;border-top:0;border-right:1px solid var(--bd)}
+ #nv button{display:flex;align-items:center;gap:14px;text-align:left;padding:13px 16px;border-radius:12px;font-size:13px;letter-spacing:.12em;flex:0 0 auto}
+ #nv button b{display:inline;margin:0;font-size:20px;width:26px;text-align:center}
+ #nv button:hover{background:var(--gl);color:#fff}#nv button.on{background:#f5b94218}
+ #mp{left:0;right:0;bottom:0;max-width:none;margin:0;border-radius:0;border-width:1px 0 0;height:86px;z-index:7}
+ #mp .row{padding:0 28px;height:82px}
+ #pg{position:absolute;left:0;right:0;top:0;height:5px}
+ #toast{left:50%;right:auto;transform:translateX(-50%);width:min(440px,90%);bottom:110px}
+ #sheet{align-items:center;padding:20px}#sheet>div{border-radius:22px;max-width:520px}
+ .ar{flex-wrap:wrap}.ar div{flex:0 0 108px}
+}
+@media (min-width:1600px){
+ body{font-size:18px}
+ #view{max-width:1100px}
+ #nv{width:260px}main{margin-left:260px}
+}
 </style>
 </head>
 <body>
@@ -417,10 +448,38 @@ function render(){
   $("nv").innerHTML=[["home","⌂","Início"],["search","⌕","Procurar"],["lib","▤","Biblioteca"],["vip","★","VIP"],["acc","◉","Conta"]].map(x=>`<button class="${tab===x[0]?"on":""}" onclick="go('${x[0]}')"><b>${x[1]}</b>${x[2]}</button>`).join("");
   $("view").innerHTML="";view();updateMP();
 }
+/* instalar como app */
+if("serviceWorker"in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+(()=>{
+  const std=matchMedia("(display-mode: standalone)").matches||navigator.standalone,ios=/iphone|ipad|ipod/i.test(navigator.userAgent);let ev=null,gone=false;
+  try{gone=sessionStorage.getItem("noinst")==="1"}catch(e){}
+  const show=t=>{if(std||gone||$("inst"))return;const d=document.createElement("div");d.id="inst";d.className="card row";d.style.marginTop="8px";
+    d.innerHTML=`<div class="i"><b>📲 Instala o app</b><small>${t}</small></div>${ev?'<button class="b" id="ib">INSTALAR</button>':""}<button class="b o" id="ix">✕</button>`;
+    document.querySelector("main").prepend(d);
+    $("ix").onclick=()=>{d.remove();try{sessionStorage.setItem("noinst","1")}catch(e){}};
+    if(ev)$("ib").onclick=async()=>{ev.prompt();await ev.userChoice;d.remove()}};
+  addEventListener("beforeinstallprompt",e=>{e.preventDefault();ev=e;show("Abre mais rápido, direto do ecrã inicial.")});
+  addEventListener("appinstalled",()=>$("inst")?.remove());
+  if(ios&&!std)show("No iPhone: toca em Partilhar e depois em “Adicionar ao ecrã principal”.");
+})();
+/* PC/TV: teclado, comando e controlos do sistema */
+new MutationObserver(()=>document.querySelectorAll("#view .sr,#view .ar>div,#view .feat").forEach(e=>e.tabIndex=0)).observe($("view"),{childList:true,subtree:true});
+addEventListener("keydown",e=>{
+  const t=e.target,tag=t.tagName;
+  if((e.key==="Enter"||e.key===" ")&&t.matches&&t.matches(".sr,.ar>div,.feat")){e.preventDefault();t.click();return}
+  if(e.code==="Space"&&!/INPUT|TEXTAREA|SELECT|BUTTON|A/.test(tag)){e.preventDefault();tg()}
+  if(e.code==="MediaTrackNext")nx();
+});
+if("mediaSession"in navigator){
+  const m=navigator.mediaSession;
+  try{m.setActionHandler("play",()=>au.play());m.setActionHandler("pause",()=>au.pause());m.setActionHandler("nexttrack",nx)}catch(e){}
+  au.addEventListener("play",()=>{const s=songs.find(x=>x.id===nowId);if(!s)return;const u=s.cover_path?pub(s.cover_path):photo(artist(s.artist_id));m.metadata=new MediaMetadata({title:s.title,artist:artName(s.artist_id)||"WHITE ANGEL",album:"WHITE ANGEL MUSIC",artwork:u?[{src:u,sizes:"512x512"}]:[]})});
+}
 render();loadUser();
 </script>
 </body>
 </html>
+
 
 
 
