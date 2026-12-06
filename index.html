@@ -115,8 +115,8 @@ const cover=(s,n)=>{const u=s.cover_path?pub(s.cover_path):photo(artist(s.artist
 async function loadUser(){
   const s=await sb.auth.getSession();user=s.data.session?.user||null;lastUid=user?.id||null;isAdmin=false;vipUntil=null;pending=false;myIds=[];
   if(user){
-    const [a,v,p,m]=await Promise.all([sb.from("admins").select("user_id").eq("user_id",user.id).maybeSingle(),sb.from("vip").select("expires_at").eq("user_id",user.id).maybeSingle(),sb.from("payments").select("id").eq("user_id",user.id).eq("status","pending").limit(1),sb.rpc("my_artist_ids")]);
-    isAdmin=!!a.data;vipUntil=v.data?.expires_at||null;pending=!!p.data?.length;myIds=(m.data||[]).map(x=>typeof x==="object"?Object.values(x)[0]:x);
+    const [a,v,p,m]=await Promise.all([sb.rpc("is_admin"),sb.from("vip").select("expires_at").eq("user_id",user.id).maybeSingle(),sb.from("payments").select("id").eq("user_id",user.id).eq("status","pending").limit(1),sb.rpc("my_artist_ids")]);
+    isAdmin=a.data===true;vipUntil=v.data?.expires_at||null;pending=!!p.data?.length;myIds=(m.data||[]).map(x=>typeof x==="object"?Object.values(x)[0]:x);
   }
   await loadLib();await loadData();render();
 }
@@ -265,11 +265,14 @@ async function loadShared(id){
   if(p.data){shared={p:p.data,ids:(ps.data||[]).map(x=>x.song_id)};tab="home";cur=null}
 }
 async function loadLib(){
-  likes=new Set();playlists=[];pls={};bought=new Set();myOrders=new Set();mySales=[];payouts=[];if(!user)return;
+  if(!user){likes=new Set();playlists=[];pls={};bought=new Set();myOrders=new Set();mySales=[];payouts=[];return}
+  const uid=user.id;
   const [l,p,ps,pu,o,po]=await Promise.all([sb.from("likes").select("song_id").order("created_at",{ascending:false}),sb.from("playlists").select("*").eq("user_id",user.id).order("created_at",{ascending:false}),sb.from("playlist_songs").select("playlist_id,song_id").order("added_at"),sb.from("purchases").select("*"),sb.from("orders").select("song_id,status,user_id"),sb.from("payouts").select("*").order("created_at",{ascending:false})]);
-  likes=new Set((l.data||[]).map(x=>x.song_id));playlists=p.data||[];(ps.data||[]).forEach(x=>{if(playlists.some(q=>q.id===x.playlist_id))(pls[x.playlist_id]??=[]).push(x.song_id)});
-  (pu.data||[]).forEach(x=>{if(x.user_id===user.id)bought.add(x.song_id)});mySales=(pu.data||[]).filter(x=>myIds.includes(x.artist_id));
-  (o.data||[]).forEach(x=>{if(x.user_id===user.id&&x.status==="pending")myOrders.add(x.song_id)});payouts=po.data||[];
+  if(!user||user.id!==uid)return;
+  const PL=p.data||[],np={},nb=new Set(),no=new Set();
+  (ps.data||[]).forEach(x=>{if(PL.some(q=>q.id===x.playlist_id)){const a=(np[x.playlist_id]??=[]);if(!a.includes(x.song_id))a.push(x.song_id)}});
+  (pu.data||[]).forEach(x=>{if(x.user_id===uid)nb.add(x.song_id)});(o.data||[]).forEach(x=>{if(x.user_id===uid&&x.status==="pending")no.add(x.song_id)});
+  likes=new Set((l.data||[]).map(x=>x.song_id));playlists=PL;pls=np;bought=nb;myOrders=no;mySales=(pu.data||[]).filter(x=>myIds.includes(x.artist_id));payouts=po.data||[];
 }
 async function like(id){
   if(!user)return openM();const on=likes.has(id);
@@ -288,7 +291,7 @@ function addToPl(id){
 async function plAdd(pid,sid){
   const r=await sb.from("playlist_songs").insert({playlist_id:pid,song_id:sid});
   if(r.error)return toast(r.error.message.includes("duplicate")?"Já está nesta playlist.":r.error.message);
-  (pls[pid]??=[]).push(sid);closeSheet();toast("Adicionada à playlist ✓");if(tab==="lib")view();
+  if(!(pls[pid]??=[]).includes(sid))pls[pid].push(sid);closeSheet();toast("Adicionada à playlist ✓");if(tab==="lib")view();
 }
 async function rmFromPl(pid,sid){
   const r=await sb.from("playlist_songs").delete().eq("playlist_id",pid).eq("song_id",sid);
@@ -418,6 +421,7 @@ render();loadUser();
 </script>
 </body>
 </html>
+
 
 
 
